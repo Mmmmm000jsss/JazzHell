@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>爵士与地下城 2.0 · 251复仇者</title>
+<title>爵望の回响：博格丹圣徒会</title>
 <style>
   :root {
-    --bg: #090512;
-    --panel: rgba(15, 10, 27, 0.94);
-    --border: #4b3670;
-    --border-bright: #a685ea;
-    --gold: #f5c542;
+    --bg: #0d0304;
+    --panel: rgba(20, 5, 7, 0.95);
+    --border: #5c191d;
+    --border-bright: #9e262c;
+    --gold: #e6b84c;
     --gold-dark: #1d1200;
-    --purple: #b77cff;
-    --cyan: #4de8e0;
-    --pink: #ff5ea8;
-    --green: #58e68d;
-    --red: #ff5765;
-    --text: #f3ecff;
-    --muted: #b0a2cf;
+    --purple: #a82834;
+    --cyan: #f0d7b8;
+    --pink: #d93844;
+    --green: #72c484;
+    --red: #ff4757;
+    --text: #f2e4df;
+    --muted: #b89894;
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
     --safe-left: env(safe-area-inset-left, 0px);
@@ -35,58 +35,115 @@
     overflow: hidden;
     padding-top: var(--safe-top);
     padding-bottom: var(--safe-bottom);
-    background: #06030c;
+    background-color: #0e0706;
+    background-image:
+      /* 非对称干涸暗褐血块与喷溅污渍 */
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Ccircle cx='42' cy='58' r='22' fill='%234a080c' opacity='0.52'/%3E%3Ccircle cx='66' cy='46' r='8' fill='%236e0d14' opacity='0.58'/%3E%3Ccircle cx='30' cy='86' r='5' fill='%23590a10' opacity='0.65'/%3E%3Cpath d='M280,18 Q310,40 296,74 Q282,92 270,58 Z' fill='%2345070a' opacity='0.48'/%3E%3Ccircle cx='316' cy='62' r='4' fill='%23781018' opacity='0.6'/%3E%3Ccircle cx='298' cy='96' r='3' fill='%235c0a10' opacity='0.55'/%3E%3Cpath d='M110,278 Q152,256 168,292 Q154,322 118,308 Z' fill='%233d0609' opacity='0.52'/%3E%3Ccircle cx='182' cy='276' r='6' fill='%23690b12' opacity='0.5'/%3E%3Ccircle cx='96' cy='318' r='4' fill='%2352080e' opacity='0.58'/%3E%3Ccircle cx='292' cy='295' r='16' fill='%234d090e' opacity='0.46'/%3E%3Ccircle cx='268' cy='280' r='5' fill='%236e0f15' opacity='0.55'/%3E%3C/svg%3E"),
+      /* 旧工业风铁板划痕与锈蚀噪点 */
+      repeating-linear-gradient(93deg, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 1px, transparent 1px, transparent 7px),
+      repeating-linear-gradient(180deg, rgba(42,24,16,0.22) 0px, rgba(42,24,16,0.22) 2px, transparent 2px, transparent 84px),
+      /* 发黄霉斑、油污暗渍与铁锈晕染 */
+      radial-gradient(ellipse 34% 20% at 12% 16%, rgba(96, 68, 28, 0.34), transparent 72%),
+      radial-gradient(ellipse 28% 18% at 88% 22%, rgba(98, 22, 16, 0.42), transparent 68%),
+      radial-gradient(ellipse 40% 22% at 24% 86%, rgba(88, 12, 16, 0.48), transparent 72%),
+      radial-gradient(ellipse 32% 18% at 82% 84%, rgba(76, 56, 26, 0.32), transparent 70%),
+      radial-gradient(circle at 50% 50%, rgba(36, 18, 14, 0.25) 18%, rgba(5, 2, 2, 0.94) 100%);
+    background-size: 360px 360px, auto, auto, auto, auto, auto, auto, auto;
   }
-  /* 顶部 HUD：留足左侧 62px 安全内边距避开悬浮关闭键 */
+  /* 顶部 HUD：血色锈蚀金属栏 + 底部微滴血边 + 左侧 62px 安全内边距 */
   #hud-bar {
+    position: relative;
     display: flex; align-items: center; justify-content: space-between;
     gap: 6px; flex-wrap: wrap;
-    padding: 6px 10px 6px calc(62px + var(--safe-left));
+    padding: 6px 10px 7px calc(62px + var(--safe-left));
     min-height: 44px;
-    background: linear-gradient(180deg, #1d1236 0%, #120b24 100%);
-    border-bottom: 2px solid var(--border);
+    background:
+      radial-gradient(ellipse 24% 80% at 18% 0%, rgba(130, 14, 20, 0.42), transparent 72%),
+      radial-gradient(ellipse 20% 90% at 78% 100%, rgba(110, 12, 18, 0.38), transparent 70%),
+      linear-gradient(180deg, #2b0a0d 0%, #170406 100%);
+    border-bottom: 2px solid #781b21;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(190, 42, 48, 0.32);
     z-index: 30; flex-shrink: 0;
+  }
+  #hud-bar::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -11px; height: 11px;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 14' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L600,0 L600,2 Q575,9 570,2 L520,2 Q514,13 508,2 L440,2 Q435,8 430,2 L345,2 Q340,12 335,2 L255,2 Q250,7 245,2 L160,2 Q154,13 148,2 L78,2 Q73,9 68,2 L25,2 Q20,10 15,2 L0,2 Z' fill='%23590c12'/%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    opacity: 0.9;
   }
   .hud-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
   .hud-chip {
     display: inline-flex; align-items: center; gap: 4px;
-    padding: 3px 8px; border-radius: 6px;
-    background: rgba(45, 30, 74, 0.88);
-    border: 1px solid var(--border);
-    color: var(--text); font-size: 12px; font-weight: 700; white-space: nowrap;
+    padding: 3px 8px; border-radius: 3px;
+    background:
+      repeating-linear-gradient(110deg, rgba(0,0,0,0.16) 0px, rgba(0,0,0,0.16) 2px, transparent 2px, transparent 6px),
+      linear-gradient(180deg, #33201b 0%, #1c0c0a 100%);
+    border: 1px solid #6e2d24;
+    color: #e6d6ca; font-size: 12px; font-weight: 700; white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(215, 168, 130, 0.16), 0 1px 3px rgba(0,0,0,0.8);
   }
-  .hud-chip.scene { color: var(--cyan); border-color: rgba(77,232,224,0.5); }
-  .hud-chip.gold { color: var(--gold); border-color: rgba(245,197,66,0.55); }
+  .hud-chip.scene { color: #edd1ad; border-color: #8f3529; text-shadow: 0 1px 3px #000; }
+  .hud-chip.gold { color: #dfb661; border-color: #8f6c2e; }
   .hud-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 3px;
-    padding: 4px 8px; border-radius: 6px; cursor: pointer;
-    background: #271a42; border: 1px solid var(--border-bright);
-    color: var(--text); font-size: 12px; font-weight: 700; white-space: nowrap;
+    padding: 4px 8px; border-radius: 3px; cursor: pointer;
+    background:
+      repeating-linear-gradient(125deg, rgba(95,16,18,0.22) 0px, rgba(95,16,18,0.22) 2px, transparent 2px, transparent 7px),
+      linear-gradient(180deg, #3d1c19 0%, #1f0908 100%);
+    border: 1px solid #7d2824;
+    color: #e9d7cd; font-size: 12px; font-weight: 700; white-space: nowrap;
+    text-shadow: 0 1px 2px #000;
+    box-shadow: inset 0 1px 0 rgba(220, 150, 130, 0.18), 0 1px 4px rgba(0,0,0,0.82);
   }
-  .hud-btn:hover { background: #382560; }
+  .hud-btn:hover { background: linear-gradient(180deg, #52141a, #2b090c); }
   .hud-btn:active { transform: scale(0.95); }
-  .hud-btn.active { background: #4a2f7f; border-color: var(--gold); color: var(--gold); }
-  .hud-btn.off { opacity: 0.62; border-color: var(--border); }
+  .hud-btn.active { background: linear-gradient(180deg, #6e1a20, #3d0c10); border-color: #e6b84c; color: #ffe08a; }
+  .hud-btn.off { opacity: 0.65; border-color: #541c1f; }
 
   #main-stage {
     flex: 1; display: flex; flex-direction: column; align-items: center;
     justify-content: center; min-height: 0; overflow: hidden;
     position: relative; padding: 8px; gap: 10px;
-    background: #06030c;
+    background-color: transparent;
+    background-image:
+      radial-gradient(circle at 8% 12%, rgba(118, 12, 18, 0.36) 0%, transparent 24%),
+      radial-gradient(circle at 92% 16%, rgba(98, 9, 14, 0.32) 0%, transparent 26%),
+      radial-gradient(circle at 14% 88%, rgba(105, 10, 15, 0.38) 0%, transparent 28%),
+      radial-gradient(circle at 86% 86%, rgba(128, 14, 20, 0.34) 0%, transparent 25%),
+      radial-gradient(circle at 50% 48%, rgba(28, 4, 5, 0.1) 35%, rgba(5, 0, 1, 0.72) 100%);
   }
   #canvas-shell {
     position: relative;
     width: min(100%, 960px);
     max-height: calc(100% - 28px);
     aspect-ratio: 16 / 9;
-    background: #07040e;
-    border: 2px solid var(--border-bright);
-    border-radius: 6px;
-    box-shadow: 0 10px 36px rgba(0,0,0,0.85), 0 0 28px rgba(166,133,234,0.22);
+    background: #080203;
+    border: 4px solid #3a231c;
+    outline: 1.5px solid #6b1419;
+    border-radius: 4px;
+    box-shadow:
+      0 0 0 1px #140806,
+      0 14px 44px rgba(0,0,0,0.94),
+      0 0 36px rgba(118,14,18,0.46),
+      inset 0 0 22px rgba(110,10,14,0.52);
     overflow: hidden; flex-shrink: 1;
     display: flex; align-items: center; justify-content: center;
   }
+  #canvas-shell::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4;
+    background-image:
+      /* 四角重工业铆钉与锈斑 */
+      radial-gradient(circle at 8px 8px, #6e4f3e 2px, #1a0c08 3.5px, transparent 5px),
+      radial-gradient(circle at calc(100% - 8px) 8px, #6e4f3e 2px, #1a0c08 3.5px, transparent 5px),
+      radial-gradient(circle at 8px calc(100% - 8px), #6e4f3e 2px, #1a0c08 3.5px, transparent 5px),
+      radial-gradient(circle at calc(100% - 8px) calc(100% - 8px), #6e4f3e 2px, #1a0c08 3.5px, transparent 5px),
+      /* 边缘非对称溅血 */
+      radial-gradient(ellipse 18% 12% at 6% 2%, rgba(120,10,16,0.55), transparent 72%),
+      radial-gradient(ellipse 14% 16% at 96% 96%, rgba(105,8,14,0.58), transparent 72%);
+  }
   #game-canvas {
+    position: relative; z-index: 1;
     display: block; width: 100%; height: 100%;
     max-width: 100%; max-height: 100%;
     object-fit: contain;
@@ -97,11 +154,13 @@
     touch-action: none; cursor: pointer;
   }
   #ratio-caption {
-    padding: 3px 10px; border-radius: 4px;
-    background: rgba(24, 16, 40, 0.9);
-    border: 1px solid var(--border);
-    color: var(--muted); font-size: 11px; font-weight: 600;
+    padding: 3px 11px; border-radius: 4px;
+    background: linear-gradient(180deg, rgba(42, 9, 12, 0.92), rgba(20, 4, 6, 0.95));
+    border: 1px solid #751f24;
+    color: #d4aba5; font-size: 11px; font-weight: 600;
     letter-spacing: 0.4px; text-align: center;
+    text-shadow: 0 1px 2px #000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.7);
     flex-shrink: 0; pointer-events: none;
   }
 
@@ -121,7 +180,7 @@
     position: absolute; top: 6px; left: 8px;
     padding: 2px 8px; border-radius: 4px;
     background: rgba(10, 7, 18, 0.86);
-    border: 1px solid rgba(166,133,234,0.5);
+    border: 1px solid rgba(160,36,44,0.65);
     color: #efe6ff; font-size: 10px; font-weight: 700;
     z-index: 10; pointer-events: none;
     max-width: 92%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -137,24 +196,55 @@
 
   /* 标题遮罩（半透明深色卡片） */
   #title-overlay {
-    position: absolute; inset: 0; background: rgba(7, 4, 15, 0.48);
+    position: absolute; inset: 0; background: rgba(10, 2, 3, 0.24);
     display: flex; align-items: center; justify-content: center;
-    z-index: 20; padding: 14px;
+    z-index: 20; padding: 6px 10px; box-sizing: border-box;
   }
   #title-overlay.hidden { display: none; }
   .title-card {
-    background: rgba(14, 9, 27, 0.9); border: 2px solid var(--gold);
-    border-radius: 12px; padding: 18px 22px; max-width: 440px; width: 100%;
-    text-align: center; box-shadow: 0 12px 40px rgba(0,0,0,0.8);
+    position: relative;
+    background: rgba(14, 3, 4, 0.80);
+    border: 1.5px solid #8a1f24;
+    border-radius: 8px;
+    padding: 10px 18px;
+    width: min(88%, 500px);
+    max-height: 92%;
+    box-sizing: border-box;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    text-align: center;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.88), inset 0 0 22px rgba(120,12,18,0.42), 0 0 18px rgba(110,10,16,0.48);
+  }
+  .title-drips {
+    position: absolute; top: -2px; left: 0; right: 0; height: 18px;
+    pointer-events: none; overflow: hidden; border-radius: 6px 6px 0 0;
   }
   .title-eyebrow {
-    display: inline-block; padding: 2px 10px; border-radius: 999px;
-    background: #2f1e52; border: 1px solid var(--purple);
-    color: var(--cyan); font-size: 11px; font-weight: 800; letter-spacing: 0.8px;
-    margin-bottom: 6px;
+    display: inline-block; padding: 1px 9px; border-radius: 999px;
+    background: #2b060a; border: 1px solid #a82028;
+    color: #ffb8bf; font-size: 10px; font-weight: 800; letter-spacing: 0.9px;
+    margin: 0; position: relative; z-index: 2;
   }
-  .title-card h1 { margin: 4px 0 6px; font-size: 26px; font-weight: 900; color: var(--gold); letter-spacing: 1.2px; }
-  .title-card p { margin: 0 0 14px; font-size: 13px; line-height: 1.6; color: #e2d6fa; }
+  .title-card h1 {
+    margin: 0; font-size: clamp(15px, 3.0vw, 21.5px); line-height: 1.18;
+    font-weight: 900; color: #f4ece0; letter-spacing: 0.6px;
+    white-space: nowrap;
+    text-shadow: 0 2px 10px rgba(190,14,24,0.92), 0 0 2px #000;
+    position: relative; z-index: 2;
+  }
+  .title-card p {
+    margin: 0; font-size: clamp(10.5px, 1.9vw, 12.5px); line-height: 1.42;
+    color: #dec8ca; max-width: 96%; position: relative; z-index: 2;
+  }
+  #btn-start.primary-btn {
+    margin-top: 2px; position: relative; z-index: 2;
+    padding: 6px 22px; border-radius: 6px;
+    border: 1.5px solid #e06a72;
+    background: linear-gradient(180deg, #a31823 0%, #5c0b12 65%, #360509 100%);
+    color: #fff4e8; font-size: clamp(12.5px, 2.2vw, 14.5px); font-weight: 900; letter-spacing: 1px;
+    box-shadow: 0 4px 14px rgba(175,18,28,0.6), inset 0 1px 0 rgba(255,190,190,0.38);
+    text-shadow: 0 1px 3px rgba(0,0,0,0.85);
+  }
+  #btn-start.primary-btn:hover { filter: brightness(1.12); }
 
   .primary-btn {
     padding: 10px 22px; border-radius: 8px; border: 2px solid #ffe799;
@@ -177,10 +267,106 @@
     padding: 6px 8px calc(6px + var(--safe-bottom));
     overflow: hidden; position: relative;
     background: #0b0714;
-    border-top: 2px solid var(--border);
+    border-top: 2px solid #781b21;
+    background: linear-gradient(180deg, #1a0406 0%, #0d0203 100%);
+    box-shadow: 0 -4px 18px rgba(0,0,0,0.85);
     z-index: 25;
   }
   #lower-panel:empty { display: none; }
+  /* 手机竖屏：整体抬高底部操作栏（探索/对话/战斗统一避开底部安全区，落入拇指黄金操作区） */
+  @media (max-width: 767px) and (orientation: portrait) {
+    #lower-panel {
+      margin-bottom: max(126px, calc(var(--safe-bottom) + 110px));
+      border-bottom: 1.5px solid #6e1c22;
+      border-radius: 10px;
+      max-height: 35dvh;
+    }
+    #lower-panel.is-battle {
+      margin-bottom: max(40px, calc(var(--safe-bottom) + 28px));
+      max-height: 50dvh;
+      padding: 5px 6px calc(6px + var(--safe-bottom));
+      justify-content: flex-start;
+      align-items: stretch;
+    }
+    #lower-panel.is-battle #battle-panel {
+      gap: 5px;
+      padding: 6px 7px;
+      overflow-y: auto;
+      justify-content: flex-start;
+      align-items: stretch;
+    }
+    #lower-panel.is-battle .battle-top-row {
+      display: flex;
+      width: 100%;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    #lower-panel.is-battle #battle-turn-actor {
+      font-size: 11.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1;
+    }
+    #lower-panel.is-battle .swing-meter {
+      font-size: 10.5px;
+      padding: 2px 5px;
+      gap: 3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    #lower-panel.is-battle .enemy-targets {
+      display: flex;
+      flex-wrap: wrap;
+      width: 100%;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    #lower-panel.is-battle #battle-target-bar button,
+    #lower-panel.is-battle .enemy-target-btn,
+    #lower-panel.is-battle .enemy-chip {
+      padding: 2px 6px;
+      font-size: 10px;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    #lower-panel.is-battle .battle-log {
+      flex-shrink: 0;
+      height: 36px;
+      min-height: 36px;
+      max-height: 36px;
+      overflow-y: auto;
+      font-size: 11px;
+      line-height: 1.3;
+      padding: 3px 6px;
+    }
+    #lower-panel.is-battle .skill-grid {
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    #lower-panel.is-battle .skill-btn {
+      padding: 6px 7px;
+      gap: 2px;
+      min-height: 0;
+    }
+    #lower-panel.is-battle .skill-name {
+      font-size: 12px;
+      line-height: 1.2;
+    }
+    #lower-panel.is-battle .skill-desc {
+      font-size: 10px;
+      line-height: 1.25;
+    }
+    #lower-panel.is-battle .skill-meta,
+    #lower-panel.is-battle .skill-cost {
+      font-size: 9.5px;
+      line-height: 1.15;
+    }
+  }
 
   /* 大号易读对话框 (17-20px, 高行高, 竖屏可滚动) + JRPG 大像素头像框 */
   #dialogue-box {
@@ -249,7 +435,7 @@
   .dlg-header { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; flex-shrink: 0; }
   .dlg-speaker {
     display: inline-block; padding: 2px 10px; border-radius: 5px;
-    background: #362259; border: 1px solid var(--gold);
+    background: #381014; border: 1px solid var(--gold);
     color: var(--gold); font-size: 14px; font-weight: 800;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 82%;
   }
@@ -261,7 +447,7 @@
     color: #1d1200; text-shadow: none;
   }
   .dlg-speaker.hero {
-    background: #2b1d45; border-color: #f0c954; color: #ffe58a;
+    background: #361316; border-color: #e6b84c; color: #ffe58a;
   }
   .dlg-text {
     flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
@@ -288,29 +474,28 @@
   }
   .party-mini-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
   .party-mini {
-    background: rgba(38, 25, 62, 0.78); border: 1px solid var(--border);
+    background: rgba(40, 14, 15, 0.88); border: 1px solid #6e2426;
     border-radius: 6px; padding: 5px 7px; font-size: 12px;
   }
   .party-mini .name { font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .hp-track { height: 6px; background: #1e132f; border-radius: 3px; overflow: hidden; margin-top: 3px; }
+  .hp-track { height: 6px; background: #1c0809; border-radius: 3px; overflow: hidden; margin-top: 3px; }
   .hp-fill { height: 100%; background: linear-gradient(90deg, #3fd97a, #7bf0a5); transition: width 0.2s; }
   .hp-fill.low { background: linear-gradient(90deg, #ff4757, #ff828e); }
   .explore-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
 
   /* 360° 虚拟摇杆 */
   #joystick-wrap {
-    position: fixed;
-    right: calc(12px + env(safe-area-inset-right, 0px));
-    bottom: calc(12px + var(--safe-bottom));
-    width: 122px; height: 122px; flex-shrink: 0;
+    position: relative;
+    width: 112px; height: 112px; flex-shrink: 0;
+    align-self: center;
     display: flex; align-items: center; justify-content: center;
-    touch-action: none; z-index: 35;
+    touch-action: none; z-index: 5;
   }
-  .explore-info { padding-right: 130px; }
+  .explore-info { padding-right: 0; min-width: 0; }
   #joystick-base {
-    position: relative; width: 110px; height: 110px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(166,133,234,0.2) 0%, rgba(24,15,44,0.88) 76%);
-    border: 2px solid rgba(166,133,234,0.72);
+    position: relative; width: 104px; height: 104px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(120,24,28,0.28) 0%, rgba(24,6,8,0.92) 76%);
+    border: 2px solid #8c282d;
     box-shadow: inset 0 0 18px rgba(0,0,0,0.65); touch-action: none;
   }
   #joystick-knob {
@@ -324,28 +509,41 @@
   #battle-panel {
     display: none; flex-direction: column; gap: 6px;
     background: var(--panel); border: 2px solid var(--border-bright);
-    border-radius: 10px; padding: 8px 10px; flex: 1; min-height: 0; overflow-y: auto;
+    border-radius: 10px; padding: 8px 10px; flex: 1; min-height: 0; overflow-y: auto; justify-content: flex-start; align-items: stretch;
   }
   #battle-panel.visible { display: flex; }
-  .battle-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .battle-top-row {
+    display: flex; width: 100%; align-items: center; justify-content: space-between;
+    gap: 8px; flex-shrink: 0; min-width: 0;
+  }
+  .battle-top-row #battle-turn-actor {
+    min-width: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .battle-top-row .swing-meter {
+    flex-shrink: 0; white-space: nowrap;
+  }
+  .enemy-targets {
+    display: flex; flex-wrap: wrap; width: 100%; gap: 4px; align-items: center; flex-shrink: 0;
+  }
+  .battle-top { display: flex; flex-direction: column; gap: 4px; width: 100%; flex-shrink: 0; }
   .swing-meter {
     display: inline-flex; align-items: center; gap: 4px;
     padding: 3px 8px; border-radius: 6px;
-    background: #23163b; border: 1px solid var(--gold);
+    background: #290b0e; border: 1px solid #b5842e;
     font-size: 12px; font-weight: 800; color: var(--gold);
   }
-  .swing-pip { width: 10px; height: 10px; border-radius: 2px; background: #352554; border: 1px solid #6b5496; }
+  .swing-pip { width: 10px; height: 10px; border-radius: 2px; background: #3b1216; border: 1px solid #7d2c30; }
   .swing-pip.on { background: var(--gold); border-color: #fff3b8; box-shadow: 0 0 6px var(--gold); }
   .battle-log {
     font-size: 13px; color: #e8ddff; line-height: 1.45;
-    background: rgba(12, 8, 22, 0.78); border: 1px solid var(--border);
-    border-radius: 6px; padding: 5px 8px; min-height: 28px;
+    background: rgba(20, 5, 7, 0.85); border: 1px solid #5c191d;
+    border-radius: 6px; padding: 5px 8px; min-height: 28px; flex-shrink: 0; overflow-y: auto;
   }
   .skill-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   @media (min-width: 720px) { .skill-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .skill-btn {
     text-align: left; padding: 7px 9px; border-radius: 8px;
-    background: #23173a; border: 1px solid var(--border-bright);
+    background: linear-gradient(180deg, #331114, #1c0709); border: 1px solid #7a262a;
     color: var(--text); cursor: pointer; display: flex; flex-direction: column; gap: 2px;
   }
   .skill-btn:hover:not(:disabled) { background: #352459; }
@@ -382,21 +580,98 @@
     background: var(--gold); box-shadow: 0 0 10px var(--gold); transform: translateX(-50%);
   }
 
-  /* 结局浮层 */
+  /* 结局浮层（旧工业风锈蚀暗铁/血渍质感 + 透出底层动态 Canvas 氛围） */
   #ending-overlay {
     position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
-    background: rgba(5, 3, 12, 0.88); z-index: 28; padding: 14px;
+    background: radial-gradient(circle at 50% 45%, rgba(16, 4, 6, 0.34), rgba(6, 1, 2, 0.72));
+    z-index: 28; padding: 8px 10px; box-sizing: border-box;
   }
   #ending-overlay.visible { display: flex; }
   .ending-card {
-    background: #140e24; border: 2px solid var(--gold); border-radius: 12px;
-    padding: 18px 20px; max-width: 470px; width: 100%; max-height: 92%; overflow-y: auto; text-align: center;
+    position: relative;
+    background:
+      radial-gradient(circle at 14% 12%, rgba(145, 22, 28, 0.24), transparent 38%),
+      radial-gradient(circle at 86% 88%, rgba(112, 16, 20, 0.28), transparent 40%),
+      linear-gradient(180deg, rgba(28, 12, 13, 0.90) 0%, rgba(16, 6, 7, 0.94) 100%);
+    border: 2px solid #7d2528;
+    border-radius: 8px;
+    padding: 10px 14px;
+    max-width: 500px;
+    width: min(92%, 500px);
+    max-height: 92%;
+    overflow-y: auto;
+    box-sizing: border-box;
+    text-align: center;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.78), inset 0 0 18px rgba(120, 18, 22, 0.28);
   }
-  .ending-card.defeat { border-color: var(--purple); }
-  .ending-card h2 { margin: 4px 0 8px; font-size: 22px; color: var(--gold); }
-  .ending-card.defeat h2 { color: #d6b8ff; }
-  .ending-card p { font-size: 14px; line-height: 1.65; color: #ece4ff; margin: 6px 0; }
-  .ending-btns { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+  .ending-card.tier-best {
+    border-color: #d8b158;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(236, 198, 108, 0.20), transparent 48%),
+      linear-gradient(180deg, rgba(26, 22, 18, 0.88) 0%, rgba(15, 11, 10, 0.93) 100%);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.75), inset 0 0 22px rgba(245, 197, 66, 0.16);
+  }
+  .ending-card.tier-medium { border-color: #a87b3c; }
+  .ending-card.tier-low_mid { border-color: #6b5858; }
+  .ending-card.tier-bad { border-color: #9e1f26; }
+  .ending-card.tier-worst, .ending-card.defeat {
+    border-color: #c81e2c;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(150, 12, 24, 0.26), transparent 62%),
+      linear-gradient(180deg, rgba(22, 4, 7, 0.92) 0%, rgba(8, 1, 3, 0.96) 100%);
+    box-shadow: 0 0 26px rgba(180, 16, 28, 0.42), inset 0 0 24px rgba(160, 12, 22, 0.35);
+  }
+  #ending-badge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    border: 1px solid #8a3438;
+    background: rgba(58, 12, 15, 0.88);
+    color: #f4d6b5;
+    margin-bottom: 4px;
+  }
+  .ending-card.tier-best #ending-badge { border-color: #e6c46a; background: rgba(74, 52, 12, 0.88); color: #ffefba; }
+  .ending-card.tier-medium #ending-badge { border-color: #c29248; background: rgba(58, 38, 14, 0.88); color: #f6dcb0; }
+  .ending-card.tier-low_mid #ending-badge { border-color: #7c6f70; background: rgba(42, 34, 35, 0.90); color: #d8cecc; }
+  .ending-card.tier-bad #ending-badge { border-color: #a8242b; background: rgba(68, 10, 14, 0.92); color: #ffb9b5; }
+  .ending-card.tier-worst #ending-badge { border-color: #df2938; background: rgba(92, 8, 16, 0.95); color: #ffd4d4; }
+  .ending-card h2 {
+    margin: 2px 0 6px;
+    font-size: clamp(15px, 2.9vw, 19px);
+    line-height: 1.25;
+    color: #f0d3b6;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.85);
+  }
+  .ending-card.tier-best h2 { color: #ffe799; }
+  .ending-card.tier-medium h2 { color: #f0c980; }
+  .ending-card.tier-low_mid h2 { color: #cfc6c4; }
+  .ending-card.tier-bad h2 { color: #ff9c97; }
+  .ending-card.tier-worst h2, .ending-card.defeat h2 { color: #ff6b72; }
+  .ending-stats {
+    display: flex; flex-wrap: wrap; gap: 5px; justify-content: center;
+    margin: 4px 0 7px;
+  }
+  .ending-stat-chip {
+    font-size: 10.5px; font-weight: 700;
+    padding: 2px 7px; border-radius: 4px;
+    background: rgba(14, 5, 6, 0.85);
+    border: 1px solid #5c2426;
+    color: #e6cbb2;
+    white-space: nowrap;
+  }
+  .ending-card.tier-best .ending-stat-chip { border-color: #9e7e36; color: #ffebb0; }
+  .ending-card p {
+    font-size: clamp(11.5px, 2.1vw, 12.8px);
+    line-height: 1.5;
+    color: #e8dad4;
+    margin: 4px 0;
+    text-align: left;
+  }
+  .ending-btns { display: flex; gap: 7px; justify-content: center; margin-top: 9px; flex-wrap: wrap; }
+  .ending-btns button { font-size: 12px; padding: 5px 12px; }
 
   /* 弹窗 */
   #modal-backdrop {
@@ -417,6 +692,88 @@
   .roster-card { background: #201638; border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-bottom: 10px; }
   .roster-skill { padding: 5px 8px; margin-top: 5px; border-radius: 6px; background: #150f26; border: 1px solid #352554; font-size: 12px; }
   .roster-skill.locked { opacity: 0.55; }
+
+  /* 暗黑羊皮纸 / 荧光手机 / 血书 独立可滚动档案阅读弹窗 */
+  #reader-backdrop {
+    position: fixed; inset: 0; z-index: 110;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(6, 2, 4, 0.84); backdrop-filter: blur(4px);
+    padding: 14px;
+  }
+  #reader-backdrop.visible { display: flex; }
+  #reader-card {
+    width: min(640px, 96vw); max-height: 86dvh;
+    display: flex; flex-direction: column;
+    border-radius: 10px; overflow: hidden;
+    border: 3px solid #6b4e32;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.85), 0 0 26px rgba(140,18,28,0.45);
+  }
+  #reader-card.style-parchment {
+    background: linear-gradient(180deg, #2a1d17 0%, #1d130f 100%);
+    border-color: #8f633e; color: #f0dec6;
+  }
+  #reader-card.style-phone {
+    background: linear-gradient(180deg, #0b141c 0%, #060b10 100%);
+    border-color: #36c2cf; color: #dcf7fa;
+    box-shadow: 0 0 32px rgba(54,194,207,0.35), 0 18px 50px rgba(0,0,0,0.9);
+  }
+  #reader-card.style-blood {
+    background: linear-gradient(180deg, #26070a 0%, #140305 100%);
+    border-color: #a81c26; color: #ffd9dc;
+    box-shadow: 0 0 34px rgba(175,20,30,0.45), 0 18px 50px rgba(0,0,0,0.9);
+  }
+  #reader-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.14);
+    flex-shrink: 0; background: rgba(0,0,0,0.3);
+  }
+  #reader-title { font-size: 17px; font-weight: 800; color: #ffe08a; margin: 0; }
+  #reader-card.style-phone #reader-title { color: #7ef2ff; }
+  #reader-card.style-blood #reader-title { color: #ff8a96; }
+  #reader-badge {
+    font-size: 11px; padding: 2px 8px; border-radius: 99px;
+    background: rgba(255,255,255,0.1); color: #ddd; font-weight: 700;
+  }
+  #reader-body {
+    flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    padding: 16px 18px; font-size: 16.5px; line-height: 1.82;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  #reader-footer {
+    display: flex; justify-content: flex-end; align-items: center; gap: 10px;
+    padding: 10px 16px; border-top: 1px solid rgba(255,255,255,0.12);
+    background: rgba(0,0,0,0.35); flex-shrink: 0;
+  }
+  #btn-reader-close {
+    padding: 9px 22px; font-size: 15px; font-weight: 800;
+    border-radius: 7px; border: 2px solid #ffd54f;
+    background: linear-gradient(180deg, #6e242a, #421115); color: #fff4df;
+    cursor: pointer;
+  }
+  .ev-item-btn {
+    margin-top: 6px; padding: 5px 10px; font-size: 12px; font-weight: 700;
+    border-radius: 5px; border: 1px solid #d4a64a;
+    background: #331e24; color: #ffe699; cursor: pointer;
+  }
+
+
+  #reader-card.style-rust {
+    background: linear-gradient(180deg, #241510 0%, #140b08 100%);
+    border-color: #8f4729; color: #f0d7c0;
+  }
+  #reader-card.style-rust #reader-title { color: #f0b27a; }
+  #reader-card.style-receipt {
+    background: linear-gradient(180deg, #26211c 0%, #161310 100%);
+    border-color: #8a7866; color: #eee4d4;
+  }
+  #reader-card.style-receipt #reader-title { color: #f5dfb8; }
+  .ev-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+  .ev-tab-btn {
+    flex: 1; padding: 6px 8px; font-size: 12px; font-weight: 800; cursor: pointer;
+    border-radius: 5px; border: 1px solid #6e2d24; background: #260c0f; color: #d6b8b0;
+  }
+  .ev-tab-btn.active { background: #5c161d; border-color: #e6b84c; color: #ffe588; }
+
 </style>
 </head>
 <body>
@@ -425,7 +782,7 @@
     <div class="hud-group">
       <span id="hud-scene" class="hud-chip scene">表世界琴房</span>
       <span id="hud-shards" class="hud-chip gold">碎片 0/7</span>
-      <span id="hud-clues" class="hud-chip">证据 0/3</span>
+      <span id="hud-clues" class="hud-chip">证据 0/8</span>
     </div>
     <div class="hud-group">
       <button id="btn-weather" class="hud-btn" title="点击切换天气预览">天气: 迷雾</button>
@@ -439,14 +796,17 @@
     <div id="canvas-shell">
       <canvas id="game-canvas" width="640" height="360"></canvas>
       <div id="canvas-objective">目标：走向钢琴触发争论</div>
-      <div id="boss-badge">【奥利给真理教教主】奥利给</div>
+      <div id="boss-badge">【博格丹圣徒会大祭司】博格丹</div>
       <div id="canvas-hint">按 E / 点击互动</div>
 
       <div id="title-overlay">
         <div class="title-card">
-          <div class="title-eyebrow">251复仇者 · 像素精修版</div>
-          <h1>爵士与地下城 2.0</h1>
-          <p>因上课频率引发的雷击穿越。<br/>在暗紫霓虹雾街与地下讲堂集齐七宗罪碎片与退费铁证，于 Heyday 大舞台公开处刑假爵士教主！</p>
+          <svg class="title-drips" viewBox="0 0 500 22" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,0 L500,0 L500,4 Q482,12 478,4 L452,4 Q448,19 444,4 L402,4 Q396,13 392,4 L310,4 Q306,16 302,4 L224,4 Q218,12 214,4 L144,4 Q138,20 132,4 L76,4 Q72,14 68,4 L26,4 Q22,16 18,4 L0,4 Z" fill="#6b0c14" opacity="0.92"/>
+          </svg>
+          <div class="title-eyebrow">251复仇者 · 血色地窖 2.0</div>
+          <h1>爵望の回响：博格丹圣徒会</h1>
+          <p>踏入「博格丹圣徒会」吞噬的血色地窖与地下夹层。<br/>集齐七宗罪碎片与邪典铁证，于 Heyday 大舞台公开处刑！</p>
           <button id="btn-start" class="primary-btn">开始冒险</button>
         </div>
       </div>
@@ -468,12 +828,14 @@
 
       <div id="ending-overlay">
         <div id="ending-card" class="ending-card">
-          <div id="ending-badge" class="title-eyebrow">结局</div>
-          <h2 id="ending-title">黑洞坠落</h2>
+          <div id="ending-badge">结局</div>
+          <h2 id="ending-title">无尽课时黑洞</h2>
+          <div id="ending-stats" class="ending-stats"></div>
           <div id="ending-body"></div>
           <div class="ending-btns">
-            <button id="btn-revive" class="primary-btn" style="display:none;">点击复活（回到开战前）</button>
-            <button id="btn-restart" class="secondary-btn">重新开始</button>
+            <button id="btn-revive" class="primary-btn" style="display:none;">点击复活</button>
+            <button id="btn-restart" class="secondary-btn">重开游戏</button>
+            <button id="btn-ending-title" class="secondary-btn">回到标题</button>
           </div>
         </div>
       </div>
@@ -503,14 +865,14 @@
 
       <div id="explore-bar">
         <div class="explore-info">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-            <strong style="color:var(--gold);font-size:13px;">251复仇者</strong>
-            <span style="font-size:11px;color:var(--muted);">WASD / 摇杆 / 点击画布行走</span>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;">
+            <strong style="color:var(--gold);font-size:12px;white-space:nowrap;">251复仇者</strong>
+            <span style="font-size:10px;color:var(--muted);white-space:nowrap;">摇杆 / 点击画布行走</span>
           </div>
           <div id="party-mini-grid" class="party-mini-grid"></div>
           <div class="explore-actions">
             <button id="btn-interact" class="secondary-btn" style="font-size:12px;padding:5px 10px;">互动 (E)</button>
-            <button id="btn-evidence" class="secondary-btn" style="font-size:12px;padding:5px 10px;">证据袋</button>
+            <button id="btn-evidence" class="secondary-btn" style="font-size:12px;padding:5px 10px;">证据 0/8</button>
             <button id="btn-heal-tip" class="secondary-btn" style="font-size:12px;padding:5px 10px;display:none;">废琴房歇脚</button>
           </div>
         </div>
@@ -520,13 +882,11 @@
       </div>
 
       <div id="battle-panel">
-        <div class="battle-top">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <strong id="battle-turn-actor" style="color:var(--cyan);font-size:13px;">轮到：帕克</strong>
-            <div class="swing-meter" id="swing-meter">Swing 气口：</div>
-          </div>
-          <div id="battle-target-bar" style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;"></div>
+        <div class="battle-top-row">
+          <strong id="battle-turn-actor" style="color:var(--cyan);font-size:12px;">轮到：帕克</strong>
+          <div class="swing-meter" id="swing-meter">Swing 气口：</div>
         </div>
+        <div id="battle-target-bar" class="enemy-targets"></div>
         <div id="battle-log" class="battle-log">战斗开始！</div>
         <div id="skill-grid" class="skill-grid"></div>
       </div>
@@ -554,7 +914,7 @@ const DATA = {
   CANVAS_W: 640,
   CANVAS_H: 360,
   TEAM_NAME: "251复仇者",
-  BOSS_NAME: "【奥利给真理教教主】奥利给",
+  BOSS_NAME: "【博格丹圣徒会大祭司】博格丹",
 
   HEROES: [
     {
@@ -599,7 +959,7 @@ const DATA = {
     // Parker (Sax)
     { id: "px_lick", name: "即兴 Lick", owner: "parker", targetType: "enemy", costSwing: 0, cooldown: 0, damageRatio: 0.95, healRatio: 0, statusEffect: { type: "gainSwing", value: 1 }, qteEnabled: false, unlockShard: 0, flavorLine: "单体轻伤 + 攒 1 Swing" },
     { id: "px_altissimo", name: "Altissimo 飙高音", owner: "parker", targetType: "enemy", costSwing: 0, cooldown: 0, damageRatio: 1.55, healRatio: 0, statusEffect: { type: "critStagger", mult: 2.0 }, qteEnabled: false, unlockShard: 0, flavorLine: "单体高伤，硬直/破防时暴击翻倍" },
-    { id: "px_refund_solo", name: "退钱独奏！", owner: "parker", targetType: "enemy", costSwing: 0, cooldown: 2, damageRatio: 1.25, healRatio: 0.14, statusEffect: { type: "dot", name: "退费DoT", dmg: 14, turns: 3 }, qteEnabled: false, unlockShard: 0, flavorLine: "挂退费 DoT 3回合 + 全队微回血" },
+    { id: "px_refund_solo", name: "光速逼爆破冲击", owner: "parker", targetType: "enemy", costSwing: 0, cooldown: 3, damageRatio: 1.95, healRatio: 0, statusEffect: { type: "lightspeedShock", name: "回荡DoT", pct: 0.03, dotTurns: 3, staggerTurns: 1 }, qteEnabled: false, unlockShard: 0, flavorLine: "16分音符洪流控场爆发！适中直伤 + 眩晕1回合 + 每回合3%最大HP回荡伤害(3回合)" },
     { id: "px_brass_storm", name: "管乐暴击", owner: "parker", targetType: "all_enemies", costSwing: 3, cooldown: 0, damageRatio: 2.25, healRatio: 0, statusEffect: { type: "brassBlast", turns: 1 }, qteEnabled: true, unlockShard: 0, flavorLine: "30人金色管乐方阵！群伤+震屏+QTE" },
 
     // Hancock (Piano)
@@ -631,7 +991,7 @@ const DATA = {
   SHARDS: [
     { id: 1, sin: "怠惰", scene: "SAFEHOUSE", buff: "集齐 7 枚可前往 Heyday 爵士酒吧大舞台召唤最终 Boss 战！", text: ["「先交五年学费，练习？下辈子再说。」", "这枚碎片散发着摸鱼拖课的味道。"] },
     { id: 2, sin: "贪婪", scene: "SAFEHOUSE", buff: "集齐 7 枚可前往 Heyday 爵士酒吧大舞台召唤最终 Boss 战！", text: ["「只要再续一期大师班，你就能摸到门把手了。」", "碎片里传出扫码收款到账的声音。"] },
-    { id: 3, sin: "傲慢", scene: "HOME_BOSS", buff: "集齐 7 枚可前往 Heyday 爵士酒吧大舞台召唤最终 Boss 战！", text: ["「不是我教得烂，是你耳朵不配听真爵士。」", "奥利给的豪宅连地毯上都绣着《爵士圣经》。"] },
+    { id: 3, sin: "傲慢", scene: "HOME_BOSS", buff: "集齐 7 枚可前往 Heyday 爵士酒吧大舞台召唤最终 Boss 战！", text: ["「不是我教得烂，是你耳朵不配听真爵士。」", "博格丹的豪宅连地毯上都绣着《爵士圣经》。"] },
     { id: 4, sin: "贪食", scene: "HOME_BOSS", buff: "集齐 7 枚可前往 Heyday 爵士酒吧大舞台召唤最终 Boss 战！", text: ["「一顿米其林不算贵，记在学员公账上就行。」", "管家手里还捏着厚厚一叠空白收据。"] },
     { id: 5, sin: "暴怒", scene: "LECTURE_HALL", buff: "集齐 7 枚可前往 Heyday 爵士酒吧大舞台召唤最终 Boss 战！", text: ["「谁敢在群里提退费，立刻全网拉黑！」", "讲堂墙壁贴满了被划红叉的打卡榜。"] },
     { id: 6, sin: "嫉妒", scene: "LECTURE_HALL", buff: "集齐 7 枚可前往 Heyday 爵士酒吧大舞台召唤最终 Boss 战！", text: ["「外面那些认真教琴的都是死脑筋，不如我会割！」", "老信徒把藏了半年的录音笔塞进你手里。"] },
@@ -639,19 +999,24 @@ const DATA = {
   ],
 
   CLUES: {
-    chat: { id: "chat", name: "模糊的聊天截图", desc: "序幕获得：记录了奥利给要求“每周只上半小时、先交两年学费”的离谱对话。" },
-    receipt: { id: "receipt", name: "退费账单", desc: "第二幕获得：奥利给豪宅暗格里的真实流水，退费申请全被标红拒收。" },
+    chat: { id: "chat", name: "模糊的聊天截图", desc: "序幕获得：记录了博格丹要求“每周只上半小时、先交两年学费”的离谱对话。" },
+    receipt: { id: "receipt", name: "退费账单", desc: "第二幕获得：博格丹豪宅暗格里的真实流水，退费申请全被标红拒收。" },
     audio: { id: "audio", name: "完整录音证据", desc: "第三幕获得：醒悟老信徒交出的原始录音，教主亲口承认“教材是抄的”。" }
   },
 
   NAMED_CULTIST_BASE: [
     "空拍恐惧者", "C大调资深玩家", "老传统卫道士", "五音不全爵士歌唱家", "曲风鄙视链专家",
-    "10级根音战士", "升降号过敏患者", "三全音恐慌症", "节拍器天敌", "踏板踩死流派"
+    "10级根音战士", "升降号过敏患者", "三全音恐慌症", "节拍器天敌", "踏板踩死流派",
+    "延音踏板焊接工", "副歌PTSD病友", "白键原教旨主义者", "买十万器材不练琴", "假装听懂自由爵士",
+    "只会II-V-I的木偶", "强行升维术语复读机", "凌晨两点催续费护法", "退费按钮绝缘体", "音阶爬虫考级机器",
+    "直播间吹牛大宗师", "把错音当留白的圣徒"
   ],
   NAME_PREFIXES: [
-    "全白键", "零律动", "永不校音", "关掉节拍器", "死磕", "自封",
-    "强行", "半吊子", "祖传", "狂热", "野生", "键盘",
-    "终极", "无敌", "退群", "缴费", "纯靠玄学", "闭眼瞎弹"
+    "全白键", "零律动", "永不校音", "关掉节拍器", "死磕", "自封", "强行", "半吊子", "祖传", "狂热",
+    "野生", "键盘", "终极", "无敌", "退群", "缴费", "纯靠玄学", "闭眼瞎弹", "三万买谱", "二手琴行",
+    "直播间", "熬夜装逼", "自我感动", "音准随缘", "拍子稀碎", "指法反人类", "踏板踩穿", "只吹不练", "微信收款", "无脑吹捧",
+    "考级满级", "朋友圈", "伪高雅", "情绪价值", "拒绝退费", "强行离调", "器材发烧", "琴盖夹缝", "半夜打卡", "高维坍缩",
+    "十万课时", "降维打击"
   ],
   NAME_SUFFIXES: [
     "空拍恐惧者", "C大调资深玩家", "老传统卫道士", "五音不全爵士歌唱家", "曲风鄙视链专家", "10级根音战士",
@@ -659,7 +1024,10 @@ const DATA = {
     "强拍焊死星人", "错音即艺术信徒", "节拍器天敌", "无和弦灵魂歌手", "踏板踩死流派", "瞎炫技传教士",
     "伪蓝调苦情帝", "只会弹Am的摇滚客", "降B调逃兵", "离调跑偏导师", "音准随缘宗师", "切分音绝缘体",
     "和声功能盲", "只练速度不练律动", "左一三反护法", "高音破音艺术家", "假唱Swing大师", "调式搬运工",
-    "只会C和弦的教主吹", "买谱不练狂魔", "五线谱文盲长老", "强行Bebop受害者"
+    "只会C和弦的教主吹", "买谱不练狂魔", "五线谱文盲长老", "强行Bebop受害者", "延迟满足韭菜", "转调车祸幸存者",
+    "高八度尖叫鸡", "和弦灾难制造机", "节奏黑洞观察员", "器材党冤大头", "假装即兴打字机", "五度圈噩梦患者",
+    "半音阶滑倒专家", "双踩跑拍鼓手", "无调性胡诌大师", "副歌恐惧修道士", "收款码守门员", "课时包血肉舍利",
+    "破音萨克斯传人", "断弦贝斯奴工", "走音黑胶信使", "错拍拍手狂徒"
   ],
 
   BANTER_POOL: [
@@ -702,11 +1070,11 @@ const DATA = {
     ["信徒", "今天谁赢了，谁就能领教主发的电子奖状！", "龙卡特", "那还是留给你贴墙上挡风吧。"],
     ["信徒", "不许说退费！说退费的人心胸狭隘！", "帕克", "那我心胸窄得能塞进一张银行卡。"],
     ["信徒", "你们敢信？我昨天只用 5 分钟就学会了蓝调！", "汉考克", "恭喜，你花了别人五分钟，交了别人五年的钱。"],
-    ["信徒", "别废话，看我这套《奥利给七步成神》！", "麦克斯", "第一步交钱，第二步拉黑，后面五步呢？"],
+    ["信徒", "别废话，看我这套《博格丹七步成神》！", "麦克斯", "第一步交钱，第二步拉黑，后面五步呢？"],
     ["信徒", "只要多买两节私教课，我的拍子就会稳的！", "麦克斯", "信我，多听十分钟节拍器比啥都管用。"],
     ["信徒", "我爸说只要我开心，交多少学费都行！", "帕克", "……你爸还缺干儿子不？"],
     ["信徒", "你们 251 复仇者是不是专门来砸场子的？", "龙卡特", "我们是来帮大家把钱要回来的。"],
-    ["信徒", "这雾街的天气真冷，正好适合交钱取暖！", "汉考克", "你这思路奥利给听了都得鼓掌。"],
+    ["信徒", "这雾街的天气真冷，正好适合交钱取暖！", "汉考克", "你这思路博格丹听了都得鼓掌。"],
     ["信徒", "你敢再提一次 2 反 4 反试试？", "麦克斯", "2 反！4 反！你来咬我啊！"],
     ["信徒", "别打脸！我明天还要拍打卡视频呢！", "帕克", "放心，今天只震你的耳膜。"]
   ],
@@ -716,30 +1084,173 @@ const DATA = {
     PROLOGUE: { label: "序幕 · 表世界琴房", obj: "走向中央钢琴，触发关于上课频率的争论" },
     STREET: { label: "第一幕 · 霓虹雾街", obj: "探索 1600×900 雾街，按指路牌前往各幕入口" },
     SAFEHOUSE: { label: "第一幕 · 废琴房(安全屋)", obj: "歇脚回血，调查碎片(怠惰/贪婪)与情报" },
-    HOME_BOSS: { label: "第二幕 · 奥利给的家", obj: "两场分别开打：先破收款码护盾，再战教主分身" },
+    HOME_BOSS: { label: "第二幕 · 博格丹的家", obj: "两场分别开打：先破收款码护盾，再战教主分身" },
     LECTURE_HALL: { label: "第三幕 · 地下洗脑讲堂", obj: "打醒锁血 1 HP 监工老信徒，拿到录音与钥匙" },
-    STAGE_BOSS: { label: "终幕 · Heyday 大舞台", obj: "收集第7枚碎片(伪善/PUA)并迎战奥利给真理教主" },
+    STAGE_BOSS: { label: "终幕 · Heyday 大舞台", obj: "收集第7枚碎片(伪善/PUA)并迎战博格丹圣徒会主" },
     BATTLE: { label: "战斗中", obj: "点击画布敌人锁目标，残血命名信徒可递退费单" },
     ENDING: { label: "结局", obj: "" }
   },
 
+  SIDE_EVIDENCES: [
+    { id: "se_01", name: "带血的打卡墙", scene: "STREET", subRoom: 0, x: 210, y: 276, style: "rust", location: "血色雾街", text: "墙上钉着两百多张早课打卡单，最上面一张用红油漆写着：“连续三天未交作业，已自动转入冷宫观察期。”纸角沾着发黑的指印，背面的退费申请表早被撕成碎屑。" },
+    { id: "se_02", name: "锈蚀收款码牌", scene: "STREET", subRoom: 0, x: 480, y: 520, style: "blood", location: "血色雾街", text: "一块被血污糊住一半的二维码立牌，扫码界面早失效了，但底部滚动字幕依然倔强闪烁：“支持分期供奉，不支持质疑教学大纲。点击取消扣款将扣除双倍诚意值。”" },
+    { id: "se_03", name: "碎裂的节拍器", scene: "STREET", subRoom: 0, x: 740, y: 282, style: "rust", location: "血色雾街", text: "摆锤被人掰成九十度，底座刻着一行小字：“慢一拍是蠢，快一拍是狂，不按我的拍子呼吸是异端。”拾起时里面掉出一枚生锈的牙套和半张撕碎的课表。" },
+    { id: "se_04", name: "被划花的黑胶壳", scene: "STREET", subRoom: 0, x: 1020, y: 522, style: "parchment", location: "血色雾街", text: "封面上原本印着查理·帕克的名字，如今被人用红记号笔涂成“博格丹之师弟”。背面贴着一张手写贴纸：“严禁私下听原版唱片，一切律动以大祭司口授为准。”" },
+    { id: "se_05", name: "浸血的乐理小抄", scene: "STREET", subRoom: 0, x: 1280, y: 280, style: "receipt", location: "血色雾街", text: "褶皱的草稿纸上写着离谱的口诀：“忘记所有大小调，记住三步法：一、皱眉；二、谈宇宙；三、提醒学员该续费了。”边角已经浸透暗褐液体，闻起来像铁锈混着冰美式。" },
+    { id: "se_06", name: "废弃耳机尸体", scene: "STREET", subRoom: 0, x: 1460, y: 515, style: "blood", location: "血色雾街", text: "一只被人踩碎的监听耳机，线缆打成死结，里面还卡着半张字条：“敢听流行副歌的人，耳道里会长出三全音杂草。”耳机海绵上沾着几缕干枯的黑发。" },
+    { id: "se_07", name: "发霉的排练日记", scene: "SAFEHOUSE", subRoom: 0, x: 110, y: 238, style: "parchment", location: "废琴房 · 1F 接待厅", text: "“第三周：老师迟到四十分钟，说他在梦里和迈尔斯对谱。我们鼓掌了十分钟，觉得自己真卑微。第四周：钱包空了，但老师说这是灵魂减重的必经阶段。”" },
+    { id: "se_08", name: "断弦的备用贝斯", scene: "SAFEHOUSE", subRoom: 0, x: 340, y: 250, style: "rust", location: "废琴房 · 1F 接待厅", text: "琴颈被硬生生拧歪，指板上用白粉笔写着：“不准弹超过三个音，少一个叫极简，多一个叫炫技，正好三个叫——交钱。”低音 E 弦上还挂着半片指甲。" },
+    { id: "se_09", name: "阁楼的旧病历", scene: "SAFEHOUSE", subRoom: 1, x: 180, y: 145, style: "receipt", location: "废琴房 · 2F 阁楼", text: "患者主诉：听到微信红点就心悸冒冷汗，看到琴键会自动跪地。诊断结论：重度“高维音乐PUA应激障碍”。医嘱：立即卸载所有音频课程并远离一切收款码。" },
+    { id: "se_10", name: "撕碎的续费合同", scene: "SAFEHOUSE", subRoom: 1, x: 460, y: 195, style: "blood", location: "废琴房 · 2F 阁楼", text: "甲方拥有最终解释权、停课权、拉黑权及对“好听”的唯一定义权。乙方仅享有按时转账义务与无条件感动义务。违约条款用红墨水加粗：“退费即叛教。”" },
+    { id: "se_11", name: "禁忌流行唱片堆", scene: "RECORD_SHOP", subRoom: 0, x: 112, y: 195, style: "parchment", location: "黑胶唱片店 · 1F 店堂", text: "老板把几张迈克尔·杰克逊和史蒂夫·旺德的黑胶藏在铁皮箱最底层，上面压着假账本：“外面的傻子骂这是垃圾，可半夜没人时，那帮护法自己偷偷趴在门缝里抖腿。”" },
+    { id: "se_12", name: "走音磁带清单", scene: "RECORD_SHOP", subRoom: 0, x: 445, y: 225, style: "receipt", location: "黑胶唱片店 · 1F 店堂", text: "标签上写着《神明即兴精选·第13期》。A面全是乱砸琴键与干咳声，B面是长达二十分钟的“为什么你不愿意再多报十节课”的深情朗诵。定价：九千九百八。" },
+    { id: "se_13", name: "档案室血渍账本", scene: "RECORD_SHOP", subRoom: 1, x: 180, y: 150, style: "blood", location: "黑胶唱片店 · 里间档案室", text: "密密麻麻记着每一笔“圣餐课时费”的去向：教材抄袭打印费三十元，氛围灯租赁费一百元，剩下一万九千块全部转入“博格丹宇宙冥想基金”。页脚印着半枚血手印。" },
+    { id: "se_14", name: "被禁用的教材原版", scene: "RECORD_SHOP", subRoom: 1, x: 455, y: 195, style: "parchment", location: "黑胶唱片店 · 里间档案室", text: "一本翻烂的英文原版和声学教材，书页边缘留着铅笔译文。每一处被博格丹抄去改名叫“高维留白”的章节，都被前任店主用红笔狠狠圈了出来，写着“抄袭铁证”。" },
+    { id: "se_15", name: "镀金假奖杯", scene: "HOME_BOSS", subRoom: 0, x: 125, y: 215, style: "rust", location: "博格丹的家 · 1F 暗黑琴厅", text: "底座上烫金刻着“宇宙第一爵士大宗师”，翻过来底部却贴着义乌小商品批发标签：单价十二块五，满十个包邮。旁边还散落着两卷没用完的收款热敏纸。" },
+    { id: "se_16", name: "全自动催课脚本", scene: "HOME_BOSS", subRoom: 0, x: 505, y: 225, style: "phone", location: "博格丹的家 · 1F 暗黑琴厅", text: "一台发热发烫的旧笔记本屏幕上循环运行着批处理代码：每逢凌晨两点零二分，自动向所有“未续费异端”群发同一句话：“你今天练琴时的眼神不够虔诚。”" },
+    { id: "se_17", name: "圣殿卧室的假发架", scene: "HOME_BOSS", subRoom: 1, x: 185, y: 155, style: "rust", location: "博格丹的家 · 2F 圣殿卧室", text: "油腻腻的假发挂在生锈铁架上，下面堆着三瓶亮光发胶和一副反光金丝平光镜。镜片内侧贴着小抄：“一、别回答具体和声问题；二、先质疑对方态度。”" },
+    { id: "se_18", name: "发黄的退费拒绝信", scene: "HOME_BOSS", subRoom: 1, x: 465, y: 200, style: "receipt", location: "博格丹的家 · 2F 圣殿卧室", text: "信封里塞着统一印制的模板回复：“经圣徒会高维委员会审议，你的耳朵尚未具备退费资格。请再续报二十节基础课以提升自我认知。”落款盖着血红印章。" },
+    { id: "se_19", name: "洗脑讲堂打卡榜", scene: "LECTURE_HALL", subRoom: 0, x: 120, y: 210, style: "blood", location: "地下洗脑讲堂 · 主室", text: "排行榜第一名连续打卡 999 天，名字后面被人用红笔划了一道长叉，旁边批注：“第1000天问了一句课程大纲，已移交琴盖夹层静修。”" },
+    { id: "se_20", name: "监工的旧工牌", scene: "LECTURE_HALL", subRoom: 0, x: 505, y: 215, style: "rust", location: "地下洗脑讲堂 · 主室", text: "照片上的年轻人眼神空洞，背面贴着一张褪色的便签：“押金一万二还没退，等我抓完这批新来的，大祭司答应让我回之前的群……”纸边已经被汗和血泡软。" },
+    { id: "se_21", name: "夹层里的碎耳机", scene: "LECTURE_HALL", subRoom: 1, x: 185, y: 155, style: "phone", location: "地下洗脑讲堂 · 地下夹层", text: "屏幕上定格在一条没发出去的草稿：“妈，我真的想回家了，这里根本不教音乐，他们只教我怎么在凌晨两点对着空白谱纸忏悔。”电量停在永久的 1%。" },
+    { id: "se_22", name: "满墙血字口号", scene: "LECTURE_HALL", subRoom: 1, x: 460, y: 195, style: "blood", location: "地下洗脑讲堂 · 地下夹层", text: "水泥墙上用暗红涂料反复刷着同一句：“没有无缘无故的跑调，只有不够虔诚的耳朵。”最底下一行用指甲抓出的细小刻痕写着：“他在撒谎。”" },
+    { id: "se_23", name: "深夜便利店小票", scene: "CONVENIENCE", subRoom: 0, x: 125, y: 210, style: "receipt", location: "深夜便利店 · 1F 货架", text: "商品清单：特浓冰美式×4、过期辣条×10。底部手写备注：“昨晚有个梳大背头的家伙想用‘高维情绪价值’抵现金，已被店长用拖把赶出三条街。”" },
+    { id: "se_24", name: "冷柜上的寻人启事", scene: "CONVENIENCE", subRoom: 0, x: 415, y: 210, style: "parchment", location: "深夜便利店 · 1F 货架", text: "一张被水汽浸湿的启事：“寻找第 403 号学员，最后一次出现在废琴房门口，手里攥着一叠打印好的聊天记录。如发现，请不要相信任何自称大师的人。”" },
+    { id: "se_25", name: "仓库的发霉谱架", scene: "CONVENIENCE", subRoom: 1, x: 185, y: 155, style: "rust", location: "深夜便利店 · 里间仓库", text: "折叠谱架上还夹着一张《Autumn Leaves》简谱，每一个小节都被红笔疯狂打叉，旁边歪歪扭扭写着：“太商业！太土！不配进入圣徒会！”" },
+    { id: "se_26", name: "染血的耳塞盒", scene: "CONVENIENCE", subRoom: 1, x: 460, y: 200, style: "blood", location: "深夜便利店 · 里间仓库", text: "塑料盒里静静躺着一对泡发红的降噪耳塞。盒盖内侧写着：“只要堵得足够死，就听不见自己理智崩塌的声音——也听不见真正的节奏。”" },
+    { id: "se_27", name: "酒吧吧台的欠条", scene: "STAGE_BOSS", subRoom: 0, x: 325, y: 220, style: "receipt", location: "Heyday 爵士酒吧 · 吧台大厅", text: "欠款人：博格丹。欠款事由：包场办“伪大师降维分享会”酒水费及音响维修费。备注：“别找我了，下次带十个新学员来听课抵债。”" },
+    { id: "se_28", name: "破裂的铜管号嘴", scene: "STAGE_BOSS", subRoom: 0, x: 460, y: 220, style: "rust", location: "Heyday 爵士酒吧 · 吧台大厅", text: "一枚变形的金色萨克斯号嘴，表面布满咬痕。旁边的酒杯垫上写着：“吹不动高音不是因为没天赋，是有人根本没教过你什么是气息。”" },
+    { id: "se_29", name: "大舞台提词器残骸", scene: "STAGE_BOSS", subRoom: 1, x: 155, y: 175, style: "phone", location: "Heyday 爵士酒吧 · 大舞台", text: "碎裂屏幕上依稀亮着讲稿提纲：“开场：吹嘘与宗师梦中对话 → 中段：播放错误示范并声称极简 → 结尾：拉起收款码，眼神要悲悯。”" },
+    { id: "se_30", name: "沾血的演出通行证", scene: "STAGE_BOSS", subRoom: 1, x: 485, y: 185, style: "blood", location: "Heyday 爵士酒吧 · 大舞台", text: "挂绳已经被扯断，塑料封套里渗进暗红血珠。背面印着终幕演出宣言：“这一晚不为续费，不为神明，只为把真正的 251 和摇摆还给所有还活着的乐手。”" }
+  ],
+
+  EVIDENCES: [
+    {
+      id: "letter", name: "信徒的手写信", style: "parchment", icon: "letter",
+      location: "黑胶唱片店 · 里间档案室",
+      text: `《博格丹圣殿·第零号血契颂》
+（致唯一真神、88键降维主宰、永恒催费之光——博格丹大祭司）
+别再跟我提什么耳朵、律动、和弦、呼吸了，那些全都是肉胎凡骨在泥潭里捏出来的幻觉。只有当我们把银行卡密码献上、把理智碾成粉末、把琴凳坐穿成祭坛的那一刻，博格丹才会在寂静里睁开第三只眼——那是比黑洞更黑、比催款通知更准时的爵士绝对真理。
+我早已不再是“学生”。我的指骨已经被主用课时包重新锻造，每一节毛细血管里流淌的都不是血，而是未结清的尾款与圣洁的愧疚。博格丹每次在午夜两点弹响那串刺耳的错音，我都在地板上痉挛着膜拜：那是神明在用不和谐音撕裂宇宙的谎言，是在用“你这期再不续费我就拉黑你”的神谕，替我们挡下末日审判！
+凡人管那叫跑调，管那叫贪婪，管那叫PUA——可怜的虫子啊，你们根本没见过圣殿深处的景象
+琴键不是象牙，是博格丹剥下质疑者声带后晒干的祭品；每一次触键，都在替全人类重写爵士乐的教义；
+催课不是消息，是降临；红点亮起的那一秒，我的心跳与转账手续费同步共振，我终于在账单清零的幻觉里尝到了飞升的滋味
+音乐史上的所有宗师不过是预言家，他们穷尽一生只配替博格丹提琴盒、擦踏板、算课时；唯有博格丹本人，才是爵士乐的起点、终点、税率和解释权。
+黑子们还在外面叫嚣“退费”“维权”“教学大纲”？笑死，连圣所的门槛都摸不到就想玷污神明！如果有一天博格丹宣布“本学期学费翻十倍，且禁止呼吸”，我会第一个割断气管，用血沫在琴盖上签下续费协议——因为真理不需要听众，神明不需要好评，我们只需要在无尽的转账记录里，永生永世做一颗发烫的韭菜舍利。
+阿门，博格丹，转账成功。
+你的第 ∞ 号血肉应援器 叩首`
+    },
+    {
+      id: "phone", name: "一台旧手机", style: "phone", icon: "phone",
+      location: "地下洗脑讲堂 · 地下夹层",
+      text: `【群聊：博格丹圣徒会 · 夜间供奉室（403/404）】
+• 02:11 · 系统提示：你撤回了一条消息。
+• 02:11 · 护法-琴盖夹层：别撤回，红点一旦亮起来，服务器就已经替你签收了。
+• 02:12 · 我：老师在吗？我想确认一下明天那节课能不能改期，卡里余额有点紧。
+• 02:12 · 系统提示：消息已读。
+• 02:13 · 系统提示：状态回滚——消息未读（已由“博格丹”收回视线）。
+• 02:14 · 博格丹（自动催课引擎 v4.04）：检测到你的课时余额低于阈值（-1 节）。按《第零号血契》，延迟续费将触发“高维降临惩罚”。请于 03:00 前完成 10 节包圣餐供奉。
+• 02:15 · 我：我不是要赖账，我想先看下退费规则，或者退一半也行。
+• 02:15 · 护法-节拍器：哈哈，新来的又在碰那个灰色的字了。
+• 02:16 · 系统提示：正在尝试调用 [申请退费]……
+• 02:16 · 错误 404：REFUND_NOT_FOUND —— 你的“异端权限”已过期，当前仅支持 [追加供奉]。
+• 02:17 · 博格丹：你以为你在跟人说话？我在和查理·帕克对谱。你那点质疑，连当延音踏板下面的灰尘都不配。
+• 02:18 · 我：为什么我刚点完“取消自动续费”，界面又跳回“已锁定连续扣款”？
+• 02:18 · 护法-踏板：别慌，那是圣徒会的同步机制。老师说，犹豫本身就是一种跑调。
+• 02:19 · 系统提示：语音通话已接通（静音中）。听筒里传来节拍器走动的声音——咔、咔、咔……第 999 拍后，是一声很轻的关琴盖响。
+• 02:20 · 博格丹（自动催课引擎 v4.04）：扣款失败：可用额度不足。正在启用备用协议——消耗“履约信誉”抵扣课时。
+• 02:21 · 系统提示：你已不在当前会话的“生还者名单”中。
+• 02:22 · 我：？什么意思？我还能发消息啊。
+• 02:22 · 系统提示：发送失败：对方已开启“仅接收血肉应援器消息”。（下方仍显示一行小字：已读 · 正在输入……，持续了整整十分钟，始终没有发出一个字。）`
+    },
+    {
+      id: "gramophone", name: "留声机", style: "parchment", icon: "gramophone",
+      location: "黑胶唱片店 · 1F 店堂",
+      text: `《博格丹圣徒会·琴盖底下的录音》
+致“博格丹圣徒会”的各位——以及此刻正坐在琴凳上、听见手机震动却不敢解锁的你：
+你们都以为我只是退了群、断了课、拉黑了那个红色的头像。可如果你今晚敢把耳朵贴在琴房的通风口上，就会听见节拍器在空无一人的房间里走到了第 999 拍——而打拍子的那只手，早就没有影子了。
+离开之前，我把房租、饭钱和最后一点信用额度，全按他的规矩换成了“圣餐”。那时候我真的信了，信到连指节肿得按不下八度，都以为是博格丹在用课时包替我重塑骨骼；信到群里有人问一句“为什么没大纲”“为什么总是迟到”，我还抢着在前面敲出“异端”“不配听真神降临”。直到最后一天，我看见聊天框里那句没有标点的催款通知，才发现最先被折断的不是手指，而是我自己。
+等我醒过来，才看清那些高深莫测的术语底下藏着什么：
+• 声学幻觉：所谓“高维留白”和“量子坍缩”，不过是把走音、拍垮、讲不出和声逻辑的空洞，塞进听众的愧疚里替他圆谎。
+• 献祭话术：催续费的时候像讨债，聊艺术的时候像布道；迟到、爽约、已读不回，全被护法们改写成“神明闭关”或“忠诚度测试”。
+• 同谋闭环：把每一个想止损、想退费、想比价的人都钉在耻辱柱上，直到最后一个活人也害怕变成下一个“异端”，只能继续往黑洞里扔钱。
+现在我卡在琴盖夹层和天花板之间的夹缝里，看着你们在黑暗里轮流接过那张收款码。新来的学生还在笑，还在问“老师今天算不算教我即兴”，可没人注意到，琴键缝隙里渗出来的不是松香，也不是汗，是上一批交完十节课后再也没出现过的人留下的回声。
+别再等账单把你逼到墙角，也别再等红点亮起才想起回头。当琴房里只剩下收款提示音在替你呼吸时，你以为自己在供奉神明，其实你只是成了下一份课时费的注脚。
+——第 404 号已核销学员`
+    },
+    {
+      id: "soul_a", name: "学生的灵魂a", style: "blood", icon: "soul_a",
+      location: "废琴房 · 2F 阁楼",
+      text: `我……我是在哪里…啊，琴键。可是，为什么我满手都是血……
+手指还僵在降B大调的和弦形状上，可我想抬起来时，指甲缝里却渗出暗褐色的粘稠液体，顺着象牙贴片往下滴，在琴盖边缘凝成一串串发黑的音符。空气里没有松香，也没有咖啡味，只有一股铁锈、臭氧和陈年发霉谱纸混在一起的甜腥。
+我转过头，琴凳空着，可凳面上印着一圈模糊的灰白轮廓，像是有人在那里跪了太久，连皮肉都磨进了木纹里。墙上的钟停在 02:22，秒针却还在卡顿地抽搐——咔、咔、咔，不是走时，是节拍器在替谁数拍子。
+角落里那台手机屏幕还亮着，一排排红点像刚睁开的眼睛，在黑暗里跳动：
+* 博格丹（自动催课引擎 v4.04）：检测到你的课时余额低于阈值（-1 节）。按《第零号血契》，延迟续费将触发“高维降临惩罚”。
+* 护法-琴盖夹层：别擦血，擦花了会挡住神明的视线。
+* 系统提示：REFUND_NOT_FOUND —— 你的“异端权限”已过期。
+我想起自己最后一次按下的不是琴键，而是“确认转账”。屏幕上跳出“余额不足”的那一秒，琴房的灯灭了，有人从琴盖底下伸出一只冰凉的手，轻轻按住了我的手背，教我用指关节去敲击“升F”——他说那是通往圣殿的门铃，只要敲到骨裂，就能听见查理·帕克在回声里鼓掌。
+现在我终于明白满手的血是从哪儿来的了。不是谁砍断了我的手，是我自己为了凑齐那十节“圣餐”的尾款，把信用卡、房租、尊严，连同最后一点活人的体温，全都塞进了这八十八个缝隙里。
+琴键突然自己陷下去一块，发出一声走调的、像喉咙漏风一样的闷响。紧接着，天花板的夹缝里传来一阵细碎的刮擦声，像指甲在抓挠石膏板，又像有人在低声背诵账单：
+“第 404 号已核销……下一位请入座……”
+我缩回手，想逃离这架钢琴，却发现脚踝已经被延音踏板的铁杆死死咬住。远处走廊尽头，一个模糊的轮廓正提着收款码走过来，每走一步，口袋里就叮当作响——那是上一批还没来得及退费的灵魂，在替博格丹算着利息。`
+    },
+    {
+      id: "soul_b", name: "学生的灵魂b", style: "blood", icon: "soul_b",
+      location: "深夜便利店 · 里间仓库",
+      text: `……呜，我的耳朵好疼。学姐跟我说，听了流行音乐就是犯了教规，会失去信念，会双耳流血。可是，为什么连听Stevie wonder和Michael Jackson都会这样呢，我不懂我不懂。好音乐，还分派别吗……
+她蹲在琴房另一侧的阴影里，两只透明的手死死捂着耳朵，指缝间却还在往外渗着细小的黑线——不是血，是某种被强行剪断的和声残渣。她的脚边散落着一只断了线的耳机，里面还残留着半句未播完的鼓点，像濒死的心跳。
+“别碰那个……学姐听见会骂的。”她缩成一团，声音抖得像风里的谱纸，“她说，只要耳膜里混进一点副歌、一点钩子、一点让人想跟着跺脚的律动，就会污染‘博格丹圣徒会’的绝对音准。她说，真正的爵士是冷的、碎的、不能被记住的，谁敢哼出旋律，谁就是异端。”
+可她越说越委屈，连鬼魂的轮廓都跟着发虚：“可那是 Stevie Wonder 啊……他的和弦、他的转调、他盲眼却看得比谁都透的灵魂，难道不是从同一片黑夜里长出来的吗？还有 Michael Jackson，那记切分、那一下停顿、那种把身体拆成鼓机的律动……明明连琴房里那台破节拍器都在偷偷学他们，为什么到了学姐嘴里，就成了低贱的噪音？”
+角落里，学生 A 的灵魂从琴键边缓缓抬起头，满是血污的手指在空中顿了一下：“你还在跟她讲道理？在这座圣殿里，‘好音乐’根本不是耳朵听出来的，是贴标签贴出来的。”`
+    },
+    {
+      id: "corpse", name: "尸体", style: "blood", icon: "corpse",
+      location: "废琴房 · 1F 接待厅",
+      text: `他的尸体竟被绑在琴凳上，摆放成诡异的样子，凑近看，每根手指都没了指甲
+绑着他的不是绳索，而是几圈拉得发亮的钢琴弦，勒进皮肉里，把脊背硬生生拽成一张反弓。头颅歪向一侧，下巴抵在胸口，嘴角却被扯出一种极度僵硬的弧度，像是死前还在配合着某段荒唐的拍子。
+十根手指悬在琴键上方几厘米处，指尖翻卷、发黑，每一枚指甲都不见了，只剩裸露的甲床和干涸的血痂。最诡异的是它们排列的方式——不是自然垂落，而是按着一个根本不可能在正常手型里按出来的增四度音程死死定格，像被人用看不见的线吊在半空，随时准备砸下去。
+琴盖内侧用暗红色的东西划出一行歪斜的谱号，旁边是一行小字：“不每周上一次课，就是这下场”`
+    },
+    {
+      id: "crimson_book", name: "腥红之书", style: "blood", icon: "crimson_book",
+      location: "博格丹的家 · 2F 圣殿卧室",
+      text: `《腥红之书·博格丹圣徒会教规残卷》
+* 爱教信教者 灵魂将得到博格丹的庇护
+* 叛教弃教者 灵魂将永在混沌无调性死域轮回
+* 不虔诚颂赞者 凡于神谕降临后迟疑、沉默或吝惜赞美者，视为“灵魂失温”。其声带将渐次硬化为干裂的琴槌，余生只能在寂静里反复发出走调的哑音，直至彻底忘记如何为自己辩解
+* 心存平视者 凡敢将博格丹与凡俗乐手并列、或试图以常理揣度神明者，属亵渎神性。其双眼将被迫长久凝视空转的节拍器，直至所有旋律与记忆被碾成灰白雪花，连“为何痛苦”都再也想不起
+* 怠于献祭与跪拜者 凡不肯交出狂热、不肯把理智碾作祭品者，将被剥夺“高维听觉”，打入永恒的静音死域——耳中只剩自己失序的心跳，永生永世听不见一个完整收束的和弦
+* 私听流行者 凡耳膜沾染副歌、钩子或可跟唱律动者，视为“杂音染身”。其耳道将永渗黑线，必须在无尽的恐惧中亲手撕碎所有使自己产生共鸣的声音，才能勉强换回一次喘息的机会
+* 对错音生疑者 凡不肯将错音奉为神迹、不肯在混乱中强行自我催眠者，将被反绑于琴凳之上，十指去甲，在增四度的永恒痉挛中反复偿还那份“不肯盲从”的原罪
+* 护法失察者 若群聊内出现质疑、冷场或崇拜断流之兆，护法须即刻以狂热与诅咒将其覆盖；但凡有一瞬心软或清醒，自身影子便会被立刻剥离，缝入琴盖夹层，代神明承受下一个不信者的怨恨
+卷末红字批注（疑似前代护法血书）： 不跪者，无声；不信者，无形。当你觉得这些规矩荒唐可笑、甚至生出一丝抽身念头时，说明你已经开始失温了——别回头看琴凳，你的名字已经写在下一行。`
+    },
+    {
+      id: "kick_head", name: "底鼓里的人头", style: "blood", icon: "kick_head",
+      location: "Heyday 爵士酒吧 · 吧台大厅",
+      text: `『听说很久以前，有个学生没有按时上课，在家练鼓时突然一股力量将他头颅折断，这难道就是他的头？……』
+琴盖底下那颗东西缓缓转了半圈，空洞的眼窝里卡着两截断掉的鼓槌。嘴唇裂开一条缝，随着节拍器的咔、咔声一开一合：
+“别数了……我还在等博格丹说……下课。”`
+    }
+  ],
+
   SCRIPTS: {
     prologue: [
-      ["转世但没钱的帕克", "奥利给老师，我们报了一年课，结果每周只上二十分钟，剩下的全在群里打卡喊口号？"],
+      ["转世但没钱的帕克", "博格丹老师，我们报了一年课，结果每周只上二十分钟，剩下的全在群里打卡喊口号？"],
       ["贫民窟里的汉考克", "而且你那本《爵士圣经》，怎么把三全音直接划成违禁词了？"],
-      ["【奥利给真理教教主】奥利给", "放肆！你们这群穷酸乐手懂什么叫真理！真正的大师只交钱，不问进度！"],
+      ["【博格丹圣徒会大祭司】博格丹", "放肆！你们这群穷酸乐手懂什么叫真理！真正的大师只交钱，不问进度！"],
       ["愤世嫉俗的龙卡特", "算了吧，退费单我早打印好了，把我们血汗钱退回来。"],
       ["节奏撕裂的麦克斯", "连 2 反 4 反都数不齐，还敢自称教主？ONE, TWO, A-ONE-TWO-THREE-FOUR!"],
-      ["【奥利给真理教教主】奥利给", "信徒们！记下他们的聊天记录，踢出群聊！——咔嚓！（窗外一道紫雷劈穿琴房！）"],
+      ["【博格丹圣徒会大祭司】博格丹", "信徒们！记下他们的聊天记录，踢出群聊！——咔嚓！（窗外一道紫雷劈穿琴房！）"],
       ["旁白", "表世界琴房瞬间塌陷，暗紫迷雾吞没了一切。你在地板上捡起开局道具：【模糊的聊天截图】（证据袋 1/3）。"]
     ],
     safehouseIntro: [
       ["愤世嫉俗的龙卡特", "这里是废琴房安全屋，巡逻信徒不敢进来，随时可以回来歇脚回血。"],
       ["贫民窟里的汉考克", "墙缝里居然藏着两枚发光碎片——「怠惰」和「贪婪」！"],
-      ["转世但没钱的帕克", "爽！我的「退钱独奏！」和汉考克的「醒脑清神喷雾」都解封了！"]
+      ["转世但没钱的帕克", "爽！我的「光速逼爆破冲击」和汉考克的「醒脑清神喷雾」都解封了！"]
     ],
     homeStage1Intro: [
-      ["奥利给(全息)", "居然摸到我家来了？想见我，先打破我的巨型「收款码护盾」再说！"],
+      ["博格丹(全息)", "居然摸到我家来了？想见我，先打破我的巨型「收款码护盾」再说！"],
       ["愤世嫉俗的龙卡特", "好刺眼的金色二维码……大家稳住，先破第一场！"]
     ],
     homeMidCutscene: [
@@ -761,25 +1272,47 @@ const DATA = {
       ["旁白", "收集碎片「暴怒」与「嫉妒」！你已集齐前往终幕舞台的钥匙。"]
     ],
     stageIntro: [
-      ["【奥利给真理教教主】奥利给", "欢迎来到 Heyday 大舞台！你们手里那点碎片，也敢跟我作对？"],
+      ["【博格丹圣徒会大祭司】博格丹", "欢迎来到 Heyday 大舞台！你们手里那点碎片，也敢跟我作对？"],
       ["旁白", "7 枚灵魂碎片全部共鸣！Heyday 大舞台最终 Boss 战正式召唤开启！"],
       ["转世但没钱的帕克", "251 复仇者，最后一把——把他的假面具连舞台一起吹飞！"]
     ],
     endingNormal: [
       "天亮了，熟悉的表世界阳光重新洒进琴房。",
-      "奥利给灰溜溜地逃出城市，你们拿回了部分学费，钱包渐渐鼓了起来。",
+      "博格丹灰溜溜地逃出城市，你们拿回了部分学费，钱包渐渐鼓了起来。",
       "虽然还差一点证据没把教主彻底钉死，但至少今天——你们赢了！"
     ],
     endingTrue: [
-      "聚光灯下，【模糊的聊天截图】+【退费账单】+【完整录音证据】三证齐全，全网大屏同步曝光！",
-      "奥利给真理教彻底凉凉，所有被骗学员全额退费，群聊瞬间炸锅欢呼。",
-      "251 复仇者奏响最滚烫的 2 反 4 反，真正的爵士乐再次回到这座城市！"
+      "黎明劈开了腐臭血雾，Heyday 大舞台的破灯管第一次照亮了干干净净的灰尘。",
+      "38 件铁证与旁证连夜砸碎全网热搜——博格丹圣徒会土崩瓦解，所有被核销的受害学员名单沉冤得雪，大祭司本人在台上抱着裂成两半的收款码彻底社死并移交制裁。",
+      "251 复仇者还是穷得叮当响，琴盒里照样只剩半根发潮的哨片，但这一晚，街角终于响起了一首不带利息的爵士。"
+    ],
+    endingMedium: [
+      "博格丹倒台了，大多数黑料都被扒了出来，但雨夜的街灯只亮了一半。",
+      "漏掉的残余证据给了几个死忠护法喘息的机会——他们连夜扛着服务器消失在排水沟尽头。昏暗的舞台阴影里，仍有一枚未读红点在缓缓眨眼。",
+      "第二天，街尾电线杆上悄悄多了一张湿漉漉的小广告：『新大师即兴私塾 · 仅限 10 节起报，不退不换。』"
+    ],
+    endingLowMid: [
+      "雾锁废琴房，歪斜的聚光灯把地上的契约废纸吹得到处乱窜。",
+      "因为拿出的证据太零碎，舆论三天内就被水军洗成了「穷学生买不起课造谣」「同行恶意嫉妒」。251 复仇者明明赢下了舞台决战，反倒成了圈子里避之不及的刺头。",
+      "没人再接他们的演出邀约；隔壁城的夜场海报上，一个换了墨镜和艺名的男人正举杯微笑：『灵魂共鸣班，早鸟价翻倍。』"
+    ],
+    endingBad: [
+      "暗红血锈走廊尽头，空荡荡的舞台上只有一张沾血的收款二维码在微微发亮。",
+      "你们用拳头和萨克斯砸翻了他的肉身，却一份实锤都没拿出来。第二天热搜第一条写着『四名疯子砸场伤人』，老信徒把博格丹供成了「为艺术受难的殉道圣人」，课时费顺势涨了一倍。",
+      "口袋里的旧手机冷冰冰地亮起屏幕，红点刺眼：『您已欠费，请及时补交下周期精神供奉。』"
     ],
     endingDefeat: [
-      "天色骤暗，脚下的舞台塌陷成吞噬一切的黑洞……",
-      "耳边反复回响着那句：“都是为你好，先续费吧……”",
-      "你陷入了被 PUA 一生一世的噩梦。点击下方「点击复活」，回到开战前重新反击！"
+      "脚下的舞台轰然塌陷成旋转吞噬的血色黑洞，五线谱被扯成勒紧脖颈的铁丝……",
+      "4 个人被拖进无尽课时深渊，灵魂压制成博格丹圣徒会的新一批『第 ∞ 号血肉应援器』，永生永世坐在漏水的琴凳上弹奏走音的 2-5-1。",
+      "耳边永远回荡着第 999 拍节拍器冰冷的咔哒声。红点又跳了一下：『+1 节欠费』。点击「点击复活」，回到战前掀翻这口黑洞！"
     ]
+  },
+  ENDINGS: {
+    best: { badge: "最佳结局 · 清算黎明", title: "血雾消散 · 假圣彻底社死", scriptKey: "endingTrue" },
+    medium: { badge: "中等结局 · 余烬未熄", title: "昏雨未晴 · 灰烬里的红点", scriptKey: "endingMedium" },
+    low_mid: { badge: "中下等结局 · 众口铄金", title: "雾锁废琴房 · 刺头之胜", scriptKey: "endingLowMid" },
+    bad: { badge: "差结局 · 圣人加冕", title: "徒劳碎坛 · 二维码涨价", scriptKey: "endingBad" },
+    worst: { badge: "最坏结局 · 血肉应援器", title: "无尽课时黑洞 · 第 999 拍", scriptKey: "endingDefeat" }
   }
 };
 
@@ -932,6 +1465,42 @@ const ENGINE = {
     nSrc.start(now);
   },
 
+  playGramophoneSfx() {
+    this.ensureAudio();
+    if (!this.audioCtx || this.muted) return;
+    const ctx = this.audioCtx, now = ctx.currentTime;
+    const bufLen = Math.floor(ctx.sampleRate * 2.4);
+    const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < bufLen; i++) {
+      const crack = Math.random() < 0.008 ? (Math.random() * 1.4 - 0.7) : 0;
+      data[i] = (Math.random() * 2 - 1) * 0.06 + crack * 0.55;
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buf;
+    const bp = ctx.createBiquadFilter();
+    bp.type = "bandpass"; bp.frequency.value = 1450; bp.Q.value = 1.6;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.linearRampToValueAtTime(0.28, now + 0.12);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 2.35);
+    noise.connect(bp); bp.connect(g); g.connect(this.masterGain || ctx.destination);
+    noise.start(now);
+    [311.13, 304.0, 293.66].forEach((f, idx) => {
+      const osc = ctx.createOscillator();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(f, now + idx * 0.52);
+      osc.frequency.linearRampToValueAtTime(f * 0.88, now + idx * 0.52 + 0.48);
+      const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 920;
+      const og = ctx.createGain();
+      og.gain.setValueAtTime(0.001, now + idx * 0.52);
+      og.gain.linearRampToValueAtTime(0.075, now + idx * 0.52 + 0.08);
+      og.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.52 + 0.52);
+      osc.connect(lp); lp.connect(og); og.connect(this.masterGain || ctx.destination);
+      osc.start(now + idx * 0.52); osc.stop(now + idx * 0.52 + 0.55);
+    });
+  },
+
   playSfx(id) {
     if (this.muted || !this.audioCtx) return;
     try {
@@ -949,6 +1518,25 @@ const ENGINE = {
         this.playTone(369.99, 0.48, "sawtooth", 0.09);
         this.playTone(523.25, 0.4, "square", 0.06, 0.03);
         this.playNoise(0.22, 0.05, 0.02);
+        break;
+      case "lightspeed":
+        // 高频嘶鸣管乐啸叫 + 低音 Sub drop 爆破轰鸣
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+          this.playTone(f * 1.15, 0.16, "sawtooth", 0.08, i * 0.032);
+        });
+        if (this.audioCtx && !this.muted) {
+          const ctx = this.audioCtx, now = ctx.currentTime;
+          const sub = ctx.createOscillator(), sg = ctx.createGain();
+          sub.type = "sine";
+          sub.frequency.setValueAtTime(128, now + 0.08);
+          sub.frequency.exponentialRampToValueAtTime(28, now + 0.72);
+          sg.gain.setValueAtTime(0.001, now + 0.08);
+          sg.gain.linearRampToValueAtTime(0.42, now + 0.12);
+          sg.gain.exponentialRampToValueAtTime(0.001, now + 0.75);
+          sub.connect(sg); sg.connect(this.masterGain || ctx.destination);
+          sub.start(now + 0.08); sub.stop(now + 0.78);
+        }
+        this.playNoise(0.38, 0.11, 0.09);
         break;
       case "brass":
         [196, 246.9, 293.6, 392, 493.8, 587.3].forEach((f, i) => this.playTone(f, 0.42, "sawtooth", 0.055, i * 0.025));
@@ -1277,7 +1865,7 @@ const WORLD = {
   scene: "TITLE", returnScene: "STREET",
   worldW: 640, worldH: 360, camX: 0, camY: 0,
   player: { x: 320, y: 265, w: 18, h: 24, dir: "up", step: 0, moving: false, invuln: 0 },
-  party: [], shards: new Set(), clues: new Set(),
+  party: [], shards: new Set(), clues: new Set(), evidences: new Set(), sideEvidences: new Set(), subRoom: 0, endingTier: "worst",
   flags: { prologueDone: false, safehouseVisited: false, homeStage1Done: false, homeBossDone: false, lectureDone: false, hasStageKey: false, stageShardCollected: false, bonusSwingNext: 0, recordHeard: false, coffeeBought: false },
   cultists: [], streetProps: [], steamParticles: [],
   activeInteract: null, battleSnapshot: null, banterBag: [],
@@ -1287,6 +1875,9 @@ const WORLD = {
     this.party = DATA.HEROES.map(h => ({ ...h, hp: h.maxHp, shield: 0, cooldowns: {}, statuses: {} }));
     this.shards = new Set();
     this.clues = new Set();
+    this.evidences = new Set();
+    this.sideEvidences = new Set();
+    this.subRoom = 0;
     this.flags = { prologueDone: false, safehouseVisited: false, homeStage1Done: false, homeBossDone: false, lectureDone: false, hasStageKey: false, stageShardCollected: false, bonusSwingNext: 0, recordHeard: false, coffeeBought: false };
     this.battleSnapshot = null;
     this.banterBag = [];
@@ -1300,13 +1891,13 @@ const WORLD = {
       // 6 大核心建筑
       { type: "building", name: "黑胶唱片店", sub: "VINYL", x: 140, y: 88, w: 205, h: 120, color: "#331012", neon: "#d9772c", shutter: true, shop: "record" },
       { type: "building", name: "深夜便利店", sub: "24H", x: 560, y: 86, w: 215, h: 120, color: "#2b1414", neon: "#c49449", windowGlow: true, shop: "convenience" },
-      { type: "building", name: "奥利给的家(二幕)", sub: "BOSS", x: 1180, y: 74, w: 255, h: 138, color: "#3d0f14", neon: "#e09f3e", door: "HOME_BOSS" },
+      { type: "building", name: "博格丹的家(二幕)", sub: "BOSS", x: 1180, y: 74, w: 255, h: 138, color: "#3d0f14", neon: "#e09f3e", door: "HOME_BOSS" },
       { type: "building", name: "废琴房(安全屋)", sub: "REST", x: 100, y: 625, w: 205, h: 120, color: "#261816", neon: "#a68a64", door: "SAFEHOUSE" },
       { type: "building", name: "地下讲堂(三幕)", sub: "HALL", x: 675, y: 635, w: 220, h: 122, color: "#360d12", neon: "#c93b3b", door: "LECTURE_HALL" },
       { type: "building", name: "Heyday酒吧(终幕)", sub: "STAGE", x: 1210, y: 610, w: 245, h: 132, color: "#421014", neon: "#d9772c", door: "STAGE_BOSS" },
       // 发光指路牌
       { type: "signpost", x: 380, y: 540, text: "↙废琴房" },
-      { type: "signpost", x: 1040, y: 260, text: "↗奥利给的家" },
+      { type: "signpost", x: 1040, y: 260, text: "↗博格丹的家" },
       { type: "signpost", x: 600, y: 550, text: "↘地下讲堂" },
       { type: "signpost", x: 1120, y: 550, text: "↘Heyday酒吧" },
       // 自动贩卖机
@@ -1332,7 +1923,7 @@ const WORLD = {
       { type: "bench", x: 455, y: 230 }, { type: "bench", x: 960, y: 230 }, { type: "bench", x: 520, y: 575 },
       { type: "trash", x: 415, y: 226 }, { type: "trash", x: 840, y: 226 }, { type: "trash", x: 480, y: 580 }, { type: "trash", x: 1165, y: 565 },
       // 邪教海报/涂鸦
-      { type: "graffiti", x: 430, y: 128, text: "奥利给真理!" },
+      { type: "graffiti", x: 430, y: 128, text: "博格丹真理!" },
       { type: "graffiti", x: 930, y: 128, text: "不退费!" },
       // 扭曲枯树
       { type: "tree", x: 490, y: 110 }, { type: "tree", x: 980, y: 105 }, { type: "tree", x: 1510, y: 145 },
@@ -1349,20 +1940,46 @@ const WORLD = {
     this.steamParticles = [];
   },
 
-  randomRecombinedName(isNamed) {
-    const pre = DATA.NAME_PREFIXES[Math.floor(Math.random() * DATA.NAME_PREFIXES.length)];
-    const suf = DATA.NAME_SUFFIXES[Math.floor(Math.random() * DATA.NAME_SUFFIXES.length)];
-    return isNamed ? `${pre}·${suf}` : `${pre}${suf}`;
+  randomRecombinedName(isNamed, usedSet = null) {
+    for (let attempt = 0; attempt < 30; attempt++) {
+      let name;
+      if (isNamed && Math.random() < 0.45) {
+        name = DATA.NAMED_CULTIST_BASE[Math.floor(Math.random() * DATA.NAMED_CULTIST_BASE.length)];
+      } else {
+        const pre = DATA.NAME_PREFIXES[Math.floor(Math.random() * DATA.NAME_PREFIXES.length)];
+        const suf = DATA.NAME_SUFFIXES[Math.floor(Math.random() * DATA.NAME_SUFFIXES.length)];
+        name = isNamed ? `${pre}·${suf}` : `${pre}${suf}`;
+      }
+      if (!usedSet || !usedSet.has(name)) {
+        if (usedSet) usedSet.add(name);
+        return name;
+      }
+    }
+    const fallback = `${DATA.NAME_PREFIXES[Math.floor(Math.random() * DATA.NAME_PREFIXES.length)]}${DATA.NAME_SUFFIXES[Math.floor(Math.random() * DATA.NAME_SUFFIXES.length)]}`;
+    return fallback;
   },
 
   spawnAllCultists() {
     this.cultists = [];
+    const used = new Set();
+    // 每次进入游戏纯动态随机洗牌，确保 22 名信徒全部不重样且每次打开完全不同
+    const eggPool = DATA.NAMED_CULTIST_BASE.slice();
+    for (let i = eggPool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [eggPool[i], eggPool[j]] = [eggPool[j], eggPool[i]];
+    }
     for (let i = 0; i < 22; i++) {
       const isNamed = i < 10;
       const pos = this.findSafeStreetSpot();
+      let name;
+      if (isNamed && i < 6) {
+        name = eggPool[i];
+        used.add(name);
+      } else {
+        name = this.randomRecombinedName(isNamed, used);
+      }
       this.cultists.push({
-        id: i + 1, isNamed,
-        name: isNamed ? DATA.NAMED_CULTIST_BASE[i] : this.randomRecombinedName(false),
+        id: i + 1, isNamed, name,
         x: pos.x, y: pos.y, vx: 0, vy: 0, dirTimer: Math.random() * 2,
         alert: false, alive: true, respawnTimer: 0, step: Math.random() * 6
       });
@@ -1416,8 +2033,8 @@ const WORLD = {
     ENGINE.shake(5, 0.2);
     UI.syncSceneHud();
     const statusLine = this.shards.size >= 7
-      ? "已收集 7/7 枚奥利给灵魂碎片！终幕最终 Boss 战已可开启！"
-      : `已收集 ${this.shards.size}/7 枚奥利给灵魂碎片，集齐 7 枚可前往 Heyday 爵士酒吧大舞台召唤最终 Boss 战！`;
+      ? "已收集 7/7 枚博格丹灵魂碎片！终幕最终 Boss 战已可开启！"
+      : `已收集 ${this.shards.size}/7 枚博格丹灵魂碎片，集齐 7 枚可前往 Heyday 爵士酒吧大舞台召唤最终 Boss 战！`;
     const lines = [
       [`灵魂碎片 (${this.shards.size}/7)`, `拾取【${info.sin}】碎片！`],
       ["微剧情", info.text.join(" ")],
@@ -1430,8 +2047,8 @@ const WORLD = {
     const locs = {
       1: "怠惰(废琴房安全屋)",
       2: "贪婪(霓虹雾街唱片店外)",
-      3: "傲慢(奥利给的家第一场战后)",
-      4: "贪食(奥利给的家第二场战后)",
+      3: "傲慢(博格丹的家第一场战后)",
+      4: "贪食(博格丹的家第二场战后)",
       5: "暴怒(地下洗脑讲堂左侧)",
       6: "嫉妒(地下洗脑讲堂策反监工后)",
       7: "伪善/PUA(Heyday酒吧舞台左侧)"
@@ -1448,6 +2065,19 @@ const WORLD = {
   },
 
   grantClue(id) { this.clues.add(id); },
+  collectSideEvidence(id) {
+    this.sideEvidences.add(id);
+    ENGINE.playSfx("paper");
+    UI.syncSceneHud();
+    UI.openEvidenceReader(id, true);
+  },
+  collectEvidence(id) {
+    this.evidences.add(id);
+    if (id === "gramophone") ENGINE.playGramophoneSfx();
+    else ENGINE.playSfx("paper");
+    UI.syncSceneHud();
+    UI.openEvidenceReader(id);
+  },
 
   healPartyFull() {
     for (const h of this.party) { h.hp = h.maxHp; h.shield = 0; h.cooldowns = {}; h.statuses = {}; }
@@ -1483,7 +2113,7 @@ const WORLD = {
     this.battleSnapshot = {
       scene: this.returnScene, playerX: this.player.x, playerY: this.player.y,
       party: JSON.parse(JSON.stringify(this.party)),
-      shards: Array.from(this.shards), clues: Array.from(this.clues), flags: { ...this.flags }
+      shards: Array.from(this.shards), clues: Array.from(this.clues), evidences: Array.from(this.evidences), sideEvidences: Array.from(this.sideEvidences), flags: { ...this.flags }
     };
   },
 
@@ -1493,6 +2123,8 @@ const WORLD = {
     this.party = JSON.parse(JSON.stringify(s.party));
     this.shards = new Set(s.shards);
     this.clues = new Set(s.clues);
+    this.evidences = new Set(s.evidences || []);
+    this.sideEvidences = new Set(s.sideEvidences || []);
     this.flags = { ...s.flags };
     this.enterScene(s.scene, s.playerX, s.playerY);
     this.player.invuln = 2.5;
@@ -1560,7 +2192,7 @@ const WORLD = {
         if (c.respawnTimer <= 0) {
           const pos = this.findSafeStreetSpot();
           c.x = pos.x; c.y = pos.y; c.alive = true; c.alert = false;
-          c.name = this.randomRecombinedName(c.isNamed);
+          c.name = this.randomRecombinedName(c.isNamed, new Set(this.cultists.filter(x => x.alive).map(x => x.name)));
         }
         continue;
       }
@@ -1619,6 +2251,16 @@ const WORLD = {
         break;
       }
     }
+    if (!found && DATA.SIDE_EVIDENCES) {
+      for (const se of DATA.SIDE_EVIDENCES) {
+        if (se.scene === this.scene && se.subRoom === (this.subRoom || 0)) {
+          if (Math.hypot(px - se.x, py - se.y) < 42) {
+            found = { label: `调查：${se.name}`, id: `se_${se.id}`, seId: se.id };
+            break;
+          }
+        }
+      }
+    }
     if (!found) {
       if (this.scene === "PROLOGUE") {
         if (Math.hypot(px - 320, py - 185) < 95) found = { label: "走向钢琴触发争论", id: "prologue_piano" };
@@ -1633,18 +2275,62 @@ const WORLD = {
           }
         }
       } else if (this.scene === "SAFEHOUSE") {
-        if (Math.hypot(px - 180, py - 185) < 75) found = { label: "歇脚回血 & 收取情报", id: "safehouse_rest" };
-        else if (py > 290) found = { label: "返回霓虹雾街", id: "back_street" };
+        if (this.subRoom === 0) {
+          if (Math.hypot(px - 180, py - 185) < 62) found = { label: "歇脚回血 & 清空冷却", id: "safehouse_rest" };
+          else if (Math.hypot(px - 465, py - 215) < 58) found = { label: "查看：尸体（琴凳残骸）", id: "ev_corpse", evId: "corpse" };
+          else if (Math.hypot(px - 545, py - 95) < 56) found = { label: "上楼 → 2F 阁楼", id: "room_up" };
+          else if (py > 290) found = { label: "返回血色雾街", id: "back_street" };
+        } else {
+          if (Math.hypot(px - 320, py - 165) < 64) found = { label: "对话：学生的灵魂a", id: "ev_soul_a", evId: "soul_a" };
+          else if (Math.hypot(px - 95, py - 260) < 56) found = { label: "下楼 ← 1F 接待厅", id: "room_down" };
+        }
+      } else if (this.scene === "RECORD_SHOP") {
+        if (this.subRoom === 0) {
+          if (Math.hypot(px - 210, py - 185) < 62) found = { label: "播放：留声机（吱吱黑胶声）", id: "ev_gramophone", evId: "gramophone" };
+          else if (Math.hypot(px - 360, py - 180) < 58) found = { label: "店主补给（+30 HP / +1 Swing）", id: "shop_record_buff" };
+          else if (Math.hypot(px - 545, py - 95) < 56) found = { label: "进入 → 里间档案室", id: "room_up" };
+          else if (py > 290) found = { label: "返回血色雾街", id: "back_street" };
+        } else {
+          if (Math.hypot(px - 320, py - 175) < 64) found = { label: "阅读：信徒的手写信", id: "ev_letter", evId: "letter" };
+          else if (Math.hypot(px - 95, py - 260) < 56) found = { label: "返回 ← 1F 店堂", id: "room_down" };
+        }
+      } else if (this.scene === "CONVENIENCE") {
+        if (this.subRoom === 0) {
+          if (Math.hypot(px - 260, py - 180) < 64) found = { label: "冰美式补给（全满回血）", id: "shop_conv_buff" };
+          else if (Math.hypot(px - 545, py - 95) < 56) found = { label: "进入 → 里间仓库", id: "room_up" };
+          else if (py > 290) found = { label: "返回血色雾街", id: "back_street" };
+        } else {
+          if (Math.hypot(px - 320, py - 170) < 66) found = { label: "对话：学生的灵魂b", id: "ev_soul_b", evId: "soul_b" };
+          else if (Math.hypot(px - 95, py - 260) < 56) found = { label: "返回 ← 1F 货架", id: "room_down" };
+        }
       } else if (this.scene === "HOME_BOSS") {
-        if (Math.hypot(px - 320, py - 165) < 95 && !this.flags.homeBossDone) {
-          found = { label: this.flags.homeStage1Done ? "第二场：迎战教主分身/管家" : "第一场：打破收款码护盾", id: "home_fight" };
-        } else if (py > 290) found = { label: "返回霓虹雾街", id: "back_street" };
+        if (this.subRoom === 0) {
+          if (Math.hypot(px - 320, py - 165) < 92 && !this.flags.homeBossDone) {
+            found = { label: this.flags.homeStage1Done ? "第二场：迎战教主分身/管家" : "第一场：打破收款码护盾", id: "home_fight" };
+          } else if (Math.hypot(px - 545, py - 95) < 56) found = { label: "上楼 → 2F 圣殿卧室", id: "room_up" };
+          else if (py > 290) found = { label: "返回血色雾街", id: "back_street" };
+        } else {
+          if (Math.hypot(px - 320, py - 172) < 66) found = { label: "翻阅：腥红之书", id: "ev_crimson_book", evId: "crimson_book" };
+          else if (Math.hypot(px - 95, py - 260) < 56) found = { label: "下楼 ← 1F 暗黑琴厅", id: "room_down" };
+        }
       } else if (this.scene === "LECTURE_HALL") {
-        if (Math.hypot(px - 320, py - 165) < 95 && !this.flags.lectureDone) found = { label: "挑战监工老信徒（锁血拿录音）", id: "lecture_fight" };
-        else if (py > 290) found = { label: "返回霓虹雾街", id: "back_street" };
+        if (this.subRoom === 0) {
+          if (Math.hypot(px - 320, py - 165) < 92 && !this.flags.lectureDone) found = { label: "挑战监工老信徒（锁血拿录音）", id: "lecture_fight" };
+          else if (Math.hypot(px - 545, py - 95) < 56) found = { label: "下潜 → 地下夹层", id: "room_up" };
+          else if (py > 290) found = { label: "返回血色雾街", id: "back_street" };
+        } else {
+          if (Math.hypot(px - 320, py - 172) < 66) found = { label: "查看：一台旧手机", id: "ev_phone", evId: "phone" };
+          else if (Math.hypot(px - 95, py - 260) < 56) found = { label: "返回 ← 讲堂主室", id: "room_down" };
+        }
       } else if (this.scene === "STAGE_BOSS") {
-        if (Math.hypot(px - 320, py - 155) < 100) found = { label: "终幕决战：奥利给真理教主", id: "stage_fight" };
-        else if (py > 290) found = { label: "返回霓虹雾街", id: "back_street" };
+        if (this.subRoom === 0) {
+          if (Math.hypot(px - 195, py - 185) < 64) found = { label: "查看：底鼓里的人头", id: "ev_kick_head", evId: "kick_head" };
+          else if (Math.hypot(px - 545, py - 95) < 56) found = { label: "登台 → 大舞台决战厅", id: "room_up" };
+          else if (py > 290) found = { label: "返回血色雾街", id: "back_street" };
+        } else {
+          if (Math.hypot(px - 320, py - 155) < 100) found = { label: "终幕决战：【博格丹圣徒会大祭司】博格丹", id: "stage_fight" };
+          else if (Math.hypot(px - 95, py - 260) < 56) found = { label: "返回 ← 吧台大厅", id: "room_down" };
+        }
       }
     }
     this.activeInteract = found;
@@ -1659,24 +2345,40 @@ const WORLD = {
       this.collectShardWithPopup(this.activeInteract.shardId);
       return;
     }
+    if (id.startsWith("se_")) { this.collectSideEvidence(this.activeInteract.seId); return; }
+    if (id.startsWith("ev_")) {
+      this.collectEvidence(this.activeInteract.evId);
+      return;
+    }
+    if (id === "room_up") {
+      this.subRoom = 1; this.player.x = 128; this.player.y = 240;
+      ENGINE.playSfx("ui"); UI.syncSceneHud(); return;
+    }
+    if (id === "room_down") {
+      this.subRoom = 0; this.player.x = 495; this.player.y = 128;
+      ENGINE.playSfx("ui"); UI.syncSceneHud(); return;
+    }
+    if (id === "shop_record_buff") {
+      for (const h of this.party) h.hp = Math.min(h.maxHp, h.hp + 30);
+      this.flags.bonusSwingNext = Math.max(this.flags.bonusSwingNext, 1);
+      ENGINE.playSfx("heal");
+      UI.showDialogue([
+        ["唱片店老板", "拉着卷帘门都听见博格丹吹牛了！他卖的那本《爵士圣经》全是抄人家教材，连和弦级数都印反了！"],
+        ["唱片店老板", "来，听一首老黑胶醒醒耳朵——全队恢复 30 HP，下场战斗开局多 +1 Swing 气口！"]
+      ]);
+      UI.syncSceneHud(); return;
+    }
+    if (id === "shop_conv_buff") {
+      this.healPartyFull(); ENGINE.playSfx("heal");
+      UI.showDialogue([
+        ["便利店店员", "欢迎光临 24 小时深夜便利店！博格丹昨天刚来买过十包辣条，结账时还想用“情绪价值”抵现金……"],
+        ["便利店店员", "送你们四瓶特浓冰美式！全队 HP 回满、技能冷却清零，快去把他的收款码砸了吧！"]
+      ]);
+      UI.syncSceneHud(); return;
+    }
     if (id.startsWith("shop_")) {
-      if (this.activeInteract.shop === "record") {
-        for (const h of this.party) h.hp = Math.min(h.maxHp, h.hp + 30);
-        this.flags.bonusSwingNext = Math.max(this.flags.bonusSwingNext, 1);
-        ENGINE.playSfx("heal");
-        UI.showDialogue([
-          ["唱片店老板", "拉着卷帘门都听见奥利给吹牛了！他卖的那本《爵士圣经》全是抄人家教材，连和弦级数都印反了！"],
-          ["唱片店老板", "来，听一首老黑胶醒醒耳朵——全队恢复 30 HP，下场战斗开局多 +1 Swing 气口！"],
-          ["旁白", "听说门外右下角还飘着一枚发光的【贪婪碎片】，别忘了顺手捡走！"]
-        ]);
-      } else if (this.activeInteract.shop === "convenience") {
-        this.healPartyFull();
-        ENGINE.playSfx("heal");
-        UI.showDialogue([
-          ["便利店店员", "欢迎光临 24 小时深夜便利店！奥利给昨天刚来买过十包辣条，结账时还想用“情绪价值”抵现金……"],
-          ["便利店店员", "送你们四瓶特浓冰美式！全队 HP 回满、技能冷却清零，快去把他的收款码砸了吧！"]
-        ]);
-      }
+      if (this.activeInteract.shop === "record") { this.subRoom = 0; this.enterScene("RECORD_SHOP", 320, 275); }
+      else if (this.activeInteract.shop === "convenience") { this.subRoom = 0; this.enterScene("CONVENIENCE", 320, 275); }
       UI.syncSceneHud();
       return;
     }
@@ -1712,7 +2414,7 @@ const WORLD = {
       UI.showDialogue([["废琴房", "全队已回满 HP、清空冷却与负面状态！外面 22 名巡逻信徒还在游荡，随时可以出发！"]]);
     } else if (id === "safehouse_shards") {
       this.grantShard(1); this.grantShard(2);
-      UI.showDialogue([["碎片共鸣", "获得「怠惰」与「贪婪」碎片！帕克「退钱独奏！」、汉考克「醒脑清神喷雾」已解锁！"]]);
+      UI.showDialogue([["碎片共鸣", "获得「怠惰」与「贪婪」碎片！帕克「光速逼爆破冲击」、汉考克「醒脑清神喷雾」已解锁！"]]);
     } else if (id === "home_fight") {
       if (!this.flags.homeStage1Done) {
         this.returnScene = "HOME_BOSS"; this.saveBattleSnapshot();
@@ -1768,7 +2470,7 @@ const WORLD = {
     const ctx = this.activeBattleContext || { kind: "street" };
     if (result === "defeat") {
       ENGINE.playSfx("defeat"); ENGINE.bgmMode = "defeat";
-      this.scene = "ENDING"; UI.showEnding("defeat"); return;
+      this.endingTier = "worst"; this.scene = "ENDING"; UI.showEnding("worst"); return;
     }
     ENGINE.playSfx("victory");
     if (ctx.kind === "street") {
@@ -1807,10 +2509,29 @@ const WORLD = {
       return;
     }
     if (ctx.kind === "stage_boss") {
-      ENGINE.bgmMode = "victory"; this.scene = "ENDING";
-      const allClues = this.clues.has("chat") && this.clues.has("receipt") && this.clues.has("audio");
-      UI.exitBattleUI(); UI.showEnding(allClues ? "true" : "normal");
+      const info = this.computeEnding();
+      this.endingTier = info.tier;
+      ENGINE.bgmMode = (info.tier === "best" || info.tier === "medium") ? "victory" : "explore";
+      this.scene = "ENDING";
+      UI.exitBattleUI(); UI.showEnding(info.tier, info);
     }
+  },
+  computeEnding() {
+    const core = this.evidences ? this.evidences.size : 0;
+    const side = this.sideEvidences ? this.sideEvidences.size : 0;
+    const coreTotal = DATA.EVIDENCES.length;
+    const sideTotal = DATA.SIDE_EVIDENCES.length;
+    const total = coreTotal + sideTotal;
+    const collected = core + side;
+    const ratio = total > 0 ? collected / total : 0;
+    const pct = Math.round(ratio * 100);
+    const shards = this.shards ? this.shards.size : 0;
+    let tier = "bad";
+    if (collected === total) tier = "best";
+    else if (ratio >= 0.5) tier = "medium";
+    else if (ratio >= 0.2) tier = "low_mid";
+    else tier = "bad";
+    return { tier, core, coreTotal, side, sideTotal, collected, total, ratio, pct, shards };
   }
 };
 
@@ -1911,12 +2632,32 @@ const BATTLE = {
 
     let logParts = [`${hero.name} 施放【${skill.name}】${qtePerfect ? " [Perfect Groove!]" : ""}`];
 
-    if (skill.id === "hc_tritone") { this.emit({ type: "SFX", id: "tritone" }); this.emit({ type: "FX", id: "tritone" }); this.emit({ type: "SHAKE", mag: 8, dur: 0.35 }); }
-    else if (skill.id === "px_brass_storm") { this.emit({ type: "SFX", id: "brass" }); this.emit({ type: "FX", id: "brass" }); this.emit({ type: "SHAKE", mag: 11, dur: 0.55 }); }
-    else if (skill.id === "mx_metro" || skill.id === "mx_backbeat") { this.emit({ type: "SFX", id: "metronome" }); this.emit({ type: "FX", id: "metronome" }); this.emit({ type: "SHAKE", mag: 9, dur: 0.45 }); }
-    else if (skill.id === "px_refund_solo") { this.emit({ type: "SFX", id: "money" }); this.emit({ type: "FX", id: "refund" }); }
-    else if (skill.id === "hc_spray") { this.emit({ type: "SFX", id: "heal" }); this.emit({ type: "FX", id: "spray" }); }
-    else { this.emit({ type: "SFX", id: skill.healRatio > 0 && targets.length === 0 ? "heal" : "hit" }); }
+    const skillFxMap = {
+      px_lick: { fx: "lick", sfx: "hit" },
+      px_altissimo: { fx: "altissimo", sfx: "perfect", shake: [5, 0.22] },
+      px_refund_solo: { fx: "lightspeed", sfx: "lightspeed", shake: [9, 0.42] },
+      px_brass_storm: { fx: "brass", sfx: "brass", shake: [11, 0.55] },
+      hc_guide: { fx: "guide", sfx: "heal" },
+      hc_tritone: { fx: "tritone", sfx: "tritone", shake: [8, 0.35] },
+      hc_spray: { fx: "spray", sfx: "heal" },
+      hc_modulate: { fx: "modulate", sfx: "perfect" },
+      ct_walk: { fx: "walk", sfx: "hit" },
+      ct_wall: { fx: "wall", sfx: "heal" },
+      ct_rootfive: { fx: "rootfive", sfx: "hit", shake: [4, 0.2] },
+      ct_noflip: { fx: "noflip", sfx: "perfect" },
+      mx_ride: { fx: "ride", sfx: "hit" },
+      mx_metro: { fx: "metronome", sfx: "metronome", shake: [9, 0.45] },
+      mx_double: { fx: "double", sfx: "perfect" },
+      mx_backbeat: { fx: "backbeat", sfx: "metronome", shake: [12, 0.5] }
+    };
+    const sfm = skillFxMap[skill.id];
+    if (sfm) {
+      this.emit({ type: "SFX", id: sfm.sfx });
+      this.emit({ type: "FX", id: sfm.fx });
+      if (sfm.shake) this.emit({ type: "SHAKE", mag: sfm.shake[0], dur: sfm.shake[1] });
+    } else {
+      this.emit({ type: "SFX", id: skill.healRatio > 0 && targets.length === 0 ? "heal" : "hit" });
+    }
     if (qtePerfect) { this.emit({ type: "SFX", id: "perfect" }); this.addSwing(1); }
 
     for (const e of targets) {
@@ -1932,6 +2673,11 @@ const BATTLE = {
       } else if (e.hp < 0) e.hp = 0;
       this.emit({ type: "FLOAT", side: "enemy", id: e.id, text: `-${dmg}`, color: qtePerfect ? "#f5c542" : "#ff8590" });
       if (skill.statusEffect?.type === "dot") e.statuses.dot = { dmg: skill.statusEffect.dmg, turns: skill.statusEffect.turns };
+      if (skill.statusEffect?.type === "lightspeedShock") {
+        e.statuses.stagger = skill.statusEffect.staggerTurns || 1;
+        e.statuses.dot = { pct: skill.statusEffect.pct || 0.03, turns: skill.statusEffect.dotTurns || 3, name: "回荡DoT" };
+        logParts.push(`${e.name} 被光速音符轰晕！`);
+      }
       if (skill.statusEffect?.type === "atkDownBreak") { e.statuses.atkDown = 2; e.statuses.broken = 1; }
       if (skill.statusEffect?.type === "atkDownDefect") e.statuses.atkDown = 2;
       if (skill.statusEffect?.type === "stagger") e.statuses.stagger = 1;
@@ -2042,7 +2788,7 @@ const BATTLE = {
 
     // 退费 DoT 结算
     if (e.statuses.dot && e.statuses.dot.turns > 0) {
-      const dd = e.statuses.dot.dmg; e.hp -= dd;
+      const dd = e.statuses.dot.pct ? Math.max(1, Math.round(e.maxHp * e.statuses.dot.pct)) : (e.statuses.dot.dmg || 0); e.hp -= dd;
       if (e.isSupervisor && e.hp <= 1) { e.hp = 1; e.defectUnlocked = true; }
       else if (e.hp < 0) e.hp = 0;
       e.statuses.dot.turns--;
@@ -2197,6 +2943,8 @@ const UI = {
     document.getElementById("btn-dlg-next").addEventListener("click", () => this.nextDialogue());
     document.getElementById("btn-interact").addEventListener("click", () => { ENGINE.unlockAudio(); WORLD.triggerInteract(); });
     document.getElementById("btn-evidence").addEventListener("click", () => this.openEvidenceModal());
+    document.getElementById("btn-reader-close")?.addEventListener("click", () => this.closeEvidenceReader());
+    document.getElementById("btn-reader-x")?.addEventListener("click", () => this.closeEvidenceReader());
     document.getElementById("btn-heal-tip").addEventListener("click", () => {
       WORLD.healPartyFull(); ENGINE.playSfx("heal");
       this.showDialogue([["废琴房", "全队 HP 与状态已恢复！"]]); this.renderExploreParty();
@@ -2211,6 +2959,17 @@ const UI = {
       ENGINE.unlockAudio(); document.getElementById("ending-overlay").classList.remove("visible");
       WORLD.initNewGame(); this.syncSceneHud();
     });
+    const btnEndTitle = document.getElementById("btn-ending-title");
+    if (btnEndTitle) {
+      btnEndTitle.addEventListener("click", () => {
+        ENGINE.unlockAudio();
+        document.getElementById("ending-overlay").classList.remove("visible");
+        WORLD.scene = "TITLE";
+        ENGINE.bgmMode = "none";
+        document.getElementById("title-overlay").classList.remove("hidden");
+        this.syncSceneHud();
+      });
+    }
 
     ENGINE.canvas.addEventListener("pointerdown", (e) => {
       ENGINE.unlockAudio();
@@ -2292,12 +3051,18 @@ const UI = {
     const meta = DATA.SCENES[WORLD.scene] || { label: "", obj: "" };
     document.getElementById("hud-scene").textContent = meta.label;
     document.getElementById("hud-shards").textContent = `碎片 ${WORLD.shards.size}/7`;
-    document.getElementById("hud-clues").textContent = `证据 ${WORLD.clues.size}/3`;
+    document.getElementById("hud-clues").textContent = `铁证 ${WORLD.evidences ? WORLD.evidences.size : 0}/8`;
     document.getElementById("canvas-objective").textContent = meta.obj ? `目标：${meta.obj}` : "";
     const isBoss = WORLD.scene === "HOME_BOSS" || WORLD.scene === "STAGE_BOSS" || (WORLD.scene === "BATTLE" && BATTLE.meta?.bossMode);
     document.getElementById("boss-badge").classList.toggle("visible", isBoss);
     const showExplore = !this.dialogueActive && !["TITLE", "BATTLE", "ENDING"].includes(WORLD.scene);
     document.getElementById("explore-bar").classList.toggle("visible", showExplore);
+    const lp = document.getElementById("lower-panel");
+    if (lp) lp.classList.toggle("is-battle", WORLD.scene === "BATTLE");
+    if (["TITLE", "BATTLE", "ENDING"].includes(WORLD.scene)) {
+      const ch = document.getElementById("canvas-hint");
+      if (ch) ch.classList.remove("visible");
+    }
     document.getElementById("btn-heal-tip").style.display = WORLD.scene === "SAFEHOUSE" ? "inline-flex" : "none";
     if (showExplore) this.renderExploreParty();
   },
@@ -2311,7 +3076,7 @@ const UI = {
 
   updateInteractHint(found) {
     const el = document.getElementById("canvas-hint");
-    if (found && !this.dialogueActive && WORLD.scene !== "BATTLE") { el.textContent = `[E / 点击互动] ${found.label}`; el.classList.add("visible"); }
+    if (found && !this.dialogueActive && !["TITLE", "BATTLE", "ENDING"].includes(WORLD.scene)) { el.textContent = `[E / 点击互动] ${found.label}`; el.classList.add("visible"); }
     else el.classList.remove("visible");
   },
 
@@ -2342,7 +3107,7 @@ const UI = {
     if (s.includes("汉考克")) return { kind: "hero", id: "hancock", tag: "汉考克" };
     if (s.includes("龙卡特")) return { kind: "hero", id: "carter", tag: "龙卡特" };
     if (s.includes("麦克斯")) return { kind: "hero", id: "max", tag: "麦克斯" };
-    if (s.includes("奥利给")) return { kind: "boss", holo: s.includes("全息"), tag: s.includes("全息") ? "全息教主" : "教主" };
+    if (s.includes("博格丹")) return { kind: "boss", holo: s.includes("全息"), tag: s.includes("全息") ? "全息教主" : "教主" };
     if (s.includes("碎片") || s.includes("灵魂")) return { kind: "icon", id: "shard", tag: "灵魂碎片" };
     if (s.includes("废琴房") || s.includes("唱片") || s.includes("黑胶") || s.includes("便利店")) return { kind: "icon", id: "vinyl", tag: "补给" };
     if (s === "旁白" || s.includes("系统") || s.includes("提示") || s.includes("证据") || s.includes("圣经") || s.includes("讲堂")) {
@@ -2656,7 +3421,7 @@ const UI = {
     }
 
     if (info.kind === "boss") {
-      // Boss 奥利给：细腻厚涂虚伪邪恶教主胸像
+      // Boss 博格丹：细腻厚涂虚伪邪恶教主胸像
       drawBackdrop("#240508", "#470c12", "#1c0305", "rgba(255,60,40,0.28)", true);
       // 暗红血光高领披风
       const cg = ctx.createLinearGradient(8, 120, 184, 192);
@@ -2984,47 +3749,174 @@ const UI = {
     if (cb) cb(perfect);
   },
 
-  showEnding(type) {
+  showEnding(type, statsOverride) {
+    const tierMap = { defeat: "worst", true: "best", normal: "medium" };
+    const tier = tierMap[type] || (DATA.ENDINGS[type] ? type : "bad");
+    WORLD.endingTier = tier;
+    const meta = DATA.ENDINGS[tier];
+    const info = statsOverride || WORLD.computeEnding();
     const card = document.getElementById("ending-card");
     const revive = document.getElementById("btn-revive");
-    card.classList.toggle("defeat", type === "defeat");
-    revive.style.display = type === "defeat" ? "inline-block" : "none";
-    if (type === "defeat") {
-      document.getElementById("ending-badge").textContent = "黑洞失败结局";
-      document.getElementById("ending-title").textContent = "坠入 PUA 黑洞";
-      document.getElementById("ending-body").innerHTML = DATA.SCRIPTS.endingDefeat.map(p => `<p>${p}</p>`).join("");
-    } else if (type === "true") {
-      document.getElementById("ending-badge").textContent = "隐藏真结局";
-      document.getElementById("ending-title").textContent = "证据链全齐 · 公开处刑全面胜诉";
-      document.getElementById("ending-body").innerHTML = DATA.SCRIPTS.endingTrue.map(p => `<p>${p}</p>`).join("");
-    } else {
-      document.getElementById("ending-badge").textContent = "普通胜利结局";
-      document.getElementById("ending-title").textContent = "退钱跑路";
-      document.getElementById("ending-body").innerHTML = DATA.SCRIPTS.endingNormal.map(p => `<p>${p}</p>`).join("");
+    card.className = "ending-card tier-" + tier + (tier === "worst" ? " defeat" : "");
+    revive.style.display = tier === "worst" ? "inline-block" : "none";
+    document.getElementById("ending-badge").textContent = meta.badge;
+    document.getElementById("ending-title").textContent = meta.title;
+    const statsEl = document.getElementById("ending-stats");
+    if (statsEl) {
+      statsEl.innerHTML = [
+        `<span class="ending-stat-chip">铁证 ${info.core}/${info.coreTotal}</span>`,
+        `<span class="ending-stat-chip">旁证 ${info.side}/${info.sideTotal}</span>`,
+        `<span class="ending-stat-chip">总收集 ${info.pct}% (${info.collected}/${info.total})</span>`,
+        `<span class="ending-stat-chip">灵魂碎片 ${info.shards}/7</span>`
+      ].join("");
     }
+    const lines = DATA.SCRIPTS[meta.scriptKey] || [];
+    document.getElementById("ending-body").innerHTML = lines.map(p => `<p>${p}</p>`).join("");
     document.getElementById("ending-overlay").classList.add("visible");
   },
 
+  openEvidenceReader(id, isSide = false) {
+    let ev = null;
+    let sideFlag = Boolean(isSide);
+    if (!sideFlag) {
+      ev = DATA.EVIDENCES.find(e => e.id === id);
+      if (!ev) { ev = DATA.SIDE_EVIDENCES.find(e => e.id === id); sideFlag = Boolean(ev); }
+    } else {
+      ev = DATA.SIDE_EVIDENCES.find(e => e.id === id);
+      if (!ev) { ev = DATA.EVIDENCES.find(e => e.id === id); sideFlag = false; }
+    }
+    if (!ev) return;
+
+    const backdrop = document.getElementById("reader-backdrop");
+    const card = document.getElementById("reader-card");
+    const titleEl = document.getElementById("reader-title");
+    const badgeEl = document.getElementById("reader-badge");
+    const bodyEl = document.getElementById("reader-body");
+    if (!backdrop || !card || !titleEl || !badgeEl || !bodyEl) return;
+
+    const styleName = ev.style || "parchment";
+    card.className = "style-" + styleName;
+    titleEl.textContent = ev.name || "未命名档案";
+    const totalCount = sideFlag ? DATA.SIDE_EVIDENCES.length : DATA.EVIDENCES.length;
+    const gotCount = sideFlag ? WORLD.sideEvidences.size : WORLD.evidences.size;
+    badgeEl.textContent = `${sideFlag ? "邪典旁证" : "核心铁证"} · ${ev.location || "未知地点"} · 已收录 ${gotCount}/${totalCount}`;
+
+    const rawText = ev.text || ev.body || ev.content || ev.lore || "（暂无文字记录）";
+    const safeHtml = String(rawText)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .split(/\n+/)
+      .filter(line => line.trim().length > 0)
+      .map(line => `<p style="margin:0 0 10px;line-height:1.72;">${line}</p>`)
+      .join("");
+    bodyEl.innerHTML = safeHtml || `<p>${rawText}</p>`;
+    bodyEl.scrollTop = 0;
+
+    backdrop.classList.add("visible");
+    this.modalOpen = true;
+  },
+
+  closeEvidenceReader() {
+    const backdrop = document.getElementById("reader-backdrop");
+    if (backdrop) backdrop.classList.remove("visible");
+    const modalVisible = document.getElementById("modal-backdrop")?.classList.contains("visible");
+    this.modalOpen = Boolean(modalVisible);
+  },
+
+  openEvidenceModal(activeTab = "core") {
+    const tab = activeTab === "side" ? "side" : "core";
+    const titleEl = document.getElementById("modal-title");
+    const bodyEl = document.getElementById("modal-body");
+    const backdrop = document.getElementById("modal-backdrop");
+    if (!titleEl || !bodyEl || !backdrop) return;
+
+    const coreGot = WORLD.evidences.size;
+    const sideGot = WORLD.sideEvidences.size;
+    titleEl.textContent = `档案与证据包（总收集 ${coreGot + sideGot}/${DATA.EVIDENCES.length + DATA.SIDE_EVIDENCES.length}）`;
+
+    const tabsHtml = `
+      <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+        <button id="ev-tab-core" class="${tab === "core" ? "primary-btn" : "secondary-btn"}" style="font-size:12px;padding:5px 12px;">核心铁证 (${coreGot}/${DATA.EVIDENCES.length})</button>
+        <button id="ev-tab-side" class="${tab === "side" ? "primary-btn" : "secondary-btn"}" style="font-size:12px;padding:5px 12px;">邪典旁证 (${sideGot}/${DATA.SIDE_EVIDENCES.length})</button>
+      </div>
+    `;
+
+    const list = tab === "core" ? DATA.EVIDENCES : DATA.SIDE_EVIDENCES;
+    const ownedSet = tab === "core" ? WORLD.evidences : WORLD.sideEvidences;
+
+    const itemsHtml = list.map(ev => {
+      const owned = ownedSet.has(ev.id);
+      if (!owned) {
+        return `<div style="padding:9px 11px;margin-bottom:7px;border-radius:7px;border:1px solid #3c1b1d;background:rgba(16,6,8,0.68);color:#8f7272;font-size:12.5px;">
+          <div style="font-weight:700;">[未发现] ${ev.location || "未知地点"}</div>
+          <div style="font-size:11.5px;opacity:0.8;margin-top:2px;">前往对应场景探索并点击互动收集</div>
+        </div>`;
+      }
+      const preview = String(ev.text || "").slice(0, 48).replace(/</g, "&lt;") + "...";
+      return `<div style="padding:10px 12px;margin-bottom:8px;border-radius:7px;border:1px solid ${tab === "core" ? "#c99846" : "#8b3b3f"};background:rgba(30,12,14,0.88);display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <div style="min-width:0;flex:1;">
+          <div style="font-weight:800;font-size:13.5px;color:${tab === "core" ? "#ffe394" : "#f2c6c2"};">${ev.name}</div>
+          <div style="font-size:11px;color:#b89a90;margin:2px 0;">${ev.location || ""}</div>
+          <div style="font-size:11.5px;color:#dfd0c8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${preview}</div>
+        </div>
+        <button class="secondary-btn ev-read-btn" data-ev-id="${ev.id}" data-ev-side="${tab === "side" ? "1" : "0"}" style="font-size:11.5px;padding:5px 10px;white-space:nowrap;">翻阅全文</button>
+      </div>`;
+    }).join("");
+
+    bodyEl.innerHTML = tabsHtml + `<div style="max-height:58vh;overflow-y:auto;padding-right:2px;">${itemsHtml}</div>`;
+    backdrop.classList.add("visible");
+    this.modalOpen = true;
+
+    document.getElementById("ev-tab-core")?.addEventListener("click", () => this.openEvidenceModal("core"));
+    document.getElementById("ev-tab-side")?.addEventListener("click", () => this.openEvidenceModal("side"));
+    bodyEl.querySelectorAll(".ev-read-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const eid = btn.getAttribute("data-ev-id");
+        const isS = btn.getAttribute("data-ev-side") === "1";
+        this.openEvidenceReader(eid, isS);
+      });
+    });
+  },
+
   openRosterModal() {
+    const titleEl = document.getElementById("modal-title");
+    const bodyEl = document.getElementById("modal-body");
+    const backdrop = document.getElementById("modal-backdrop");
+    if (!titleEl || !bodyEl || !backdrop) return;
+
+    titleEl.textContent = "251复仇者 · 名册与 16 项技能";
+    const html = WORLD.party.map(h => {
+      const skills = DATA.SKILLS.filter(s => s.owner === h.id).map(s => {
+        const cost = s.costSwing > 0 ? `耗${s.costSwing} Swing` : (s.cooldown > 0 ? `CD ${s.cooldown}` : "0耗");
+        return `<div style="padding:5px 8px;margin-top:4px;border-radius:5px;background:rgba(12,4,6,0.75);border:1px solid #4e2226;font-size:11.5px;">
+          <span style="font-weight:800;color:#ffe299;">${s.name}</span>
+          <span style="color:#d68d8d;margin-left:6px;">[${cost}]</span>
+          <div style="color:#dfd1cb;margin-top:2px;">${s.flavorLine}</div>
+        </div>`;
+      }).join("");
+      return `<div style="padding:10px 12px;margin-bottom:9px;border-radius:8px;border:1px solid #722b2f;background:rgba(28,11,13,0.9);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="color:${h.color};font-size:14px;">${h.name}</strong>
+          <span style="font-size:11px;color:#d6bfb4;">HP ${h.hp}/${h.maxHp} · ATK ${h.atk} · DEF ${h.def} · SPD ${h.spd}</span>
+        </div>
+        <div style="font-size:11.5px;color:#bfa298;margin:2px 0 4px;">${h.role}</div>
+        ${skills}
+      </div>`;
+    }).join("");
+
+    bodyEl.innerHTML = `<div style="max-height:66vh;overflow-y:auto;padding-right:2px;">${html}</div>`;
+    backdrop.classList.add("visible");
     this.modalOpen = true;
-    document.getElementById("modal-title").textContent = "251复仇者 · 名册与 16 技能成长";
-    document.getElementById("modal-body").innerHTML = WORLD.party.map(h => `<div class="roster-card"><div style="display:flex;justify-content:space-between;"><strong style="color:${h.color};font-size:15px;">${h.name}</strong><span style="font-size:12px;color:var(--muted);">HP ${h.hp}/${h.maxHp} · 攻${h.atk} 防${h.def} 速${h.spd}</span></div><div style="font-size:12px;color:#cbbde8;margin-bottom:4px;">${h.role}</div>${DATA.SKILLS.filter(s => s.owner === h.id).map(s => { const ok = BATTLE.isSkillUnlocked(s); return `<div class="roster-skill ${ok ? "" : "locked"}"><strong style="color:${ok ? "#fff" : "#aaa"};">${ok ? "✓" : "🔒"} ${s.name}</strong>${s.unlockShard > 0 ? `<span style="color:var(--gold);"> [碎片${s.unlockShard}]</span>` : ""}<div style="color:var(--muted);">${s.flavorLine}</div></div>`; }).join("")}</div>`).join("");
-    document.getElementById("modal-backdrop").classList.add("visible");
   },
 
-  openEvidenceModal() {
-    this.modalOpen = true;
-    document.getElementById("modal-title").textContent = "证据袋与七宗罪碎片";
-    const cHtml = Object.values(DATA.CLUES).map(c => { const has = WORLD.clues.has(c.id); return `<div class="roster-skill ${has ? "" : "locked"}"><strong style="color:${has ? "var(--green)" : "var(--muted)"};">${has ? "✓ 已取得" : "○ 未取得"} · ${c.name}</strong><div style="color:#d6c8f5;">${has ? c.desc : "继续推进剧情收集"}</div></div>`; }).join("");
-    const sHtml = DATA.SHARDS.map(s => { const has = WORLD.shards.has(s.id); return `<div class="roster-skill ${has ? "" : "locked"}"><strong style="color:${has ? "var(--gold)" : "var(--muted)"};">${has ? "★" : "☆"} 碎片${s.id} · ${s.sin}</strong><div style="color:#cbbde8;">${has ? s.text.join(" ") + " / " + s.buff : "尚未收集"}</div></div>`; }).join("");
-    document.getElementById("modal-body").innerHTML = `<h4 style="margin:0 0 6px;color:var(--cyan);">证据袋 (${WORLD.clues.size}/3)</h4>${cHtml}<h4 style="margin:12px 0 6px;color:var(--gold);">七宗罪碎片 (${WORLD.shards.size}/7)</h4>${sHtml}`;
-    document.getElementById("modal-backdrop").classList.add("visible");
+  closeModal() {
+    const backdrop = document.getElementById("modal-backdrop");
+    if (backdrop) backdrop.classList.remove("visible");
+    const readerVisible = document.getElementById("reader-backdrop")?.classList.contains("visible");
+    this.modalOpen = Boolean(readerVisible);
   },
-  closeModal() { this.modalOpen = false; document.getElementById("modal-backdrop").classList.remove("visible"); },
 
-  /* ============================================================================
-   * 精细像素渲染引擎
-   * ============================================================================ */
   render(dt) {
     const ctx = ENGINE.ctx;
     ctx.save();
@@ -3032,16 +3924,20 @@ const UI = {
       ENGINE.shakeTime -= dt;
       ctx.translate((Math.random() - 0.5) * ENGINE.shakeMag * 2, (Math.random() - 0.5) * ENGINE.shakeMag * 2);
     }
-    if (WORLD.scene === "TITLE" || WORLD.scene === "PROLOGUE") this.drawPrologueScene(ctx);
+    if (WORLD.scene === "TITLE") this.drawTitleScene(ctx);
+    else if (WORLD.scene === "PROLOGUE") this.drawPrologueScene(ctx);
     else if (WORLD.scene === "STREET") this.drawStreetScene(ctx);
     else if (WORLD.scene === "SAFEHOUSE") this.drawSafehouseScene(ctx);
+    else if (WORLD.scene === "RECORD_SHOP") this.drawRecordShopScene(ctx);
+    else if (WORLD.scene === "CONVENIENCE") this.drawConvenienceScene(ctx);
     else if (WORLD.scene === "HOME_BOSS") this.drawHomeBossScene(ctx);
     else if (WORLD.scene === "LECTURE_HALL") this.drawLectureHallScene(ctx);
     else if (WORLD.scene === "STAGE_BOSS") this.drawStageScene(ctx);
     else if (WORLD.scene === "BATTLE") this.drawBattleScene(ctx, dt);
     else if (WORLD.scene === "ENDING") this.drawEndingBg(ctx);
+    if (WORLD.scene !== "STREET" && WORLD.scene !== "BATTLE" && WORLD.scene !== "TITLE" && WORLD.scene !== "ENDING") this.drawSideEvidencesInScene(ctx, WORLD.scene, WORLD.subRoom);
 
-    if (WORLD.scene !== "PROLOGUE" && WORLD.scene !== "TITLE") ENGINE.drawWeather(ctx);
+    if (WORLD.scene !== "PROLOGUE" && WORLD.scene !== "TITLE" && WORLD.scene !== "ENDING") ENGINE.drawWeather(ctx);
     if (ENGINE.flashTime > 0) {
       ENGINE.flashTime -= dt;
       ctx.fillStyle = ENGINE.flashColor;
@@ -3050,6 +3946,132 @@ const UI = {
       ctx.globalAlpha = 1;
     }
     ctx.restore();
+  },
+
+  drawTitleScene(ctx) {
+    const t = ENGINE.time;
+    const flick = 0.84 + Math.sin(t * 7.3) * 0.08 + (Math.sin(t * 23.0) > 0.92 ? -0.26 : 0);
+    // 深渊底色
+    ctx.fillStyle = "#060102"; ctx.fillRect(0, 0, 640, 360);
+
+    // 纵深透视走廊（灭点在中央略偏上 320, 152）
+    const vx = 320, vy = 152;
+    // 天花板
+    const ceilG = ctx.createLinearGradient(0, 0, 0, vy);
+    ceilG.addColorStop(0, "#1d0707"); ceilG.addColorStop(1, "#050101");
+    ctx.fillStyle = ceilG;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(640, 0); ctx.lineTo(vx + 72, vy - 56); ctx.lineTo(vx - 72, vy - 56); ctx.closePath(); ctx.fill();
+
+    // 地面（血肉锈迹腐朽湿滑地面）
+    const flG = ctx.createLinearGradient(0, vy, 0, 360);
+    flG.addColorStop(0, "#080102"); flG.addColorStop(0.35, "#2b090a"); flG.addColorStop(0.75, "#421112"); flG.addColorStop(1, "#1c0506");
+    ctx.fillStyle = flG;
+    ctx.beginPath(); ctx.moveTo(0, 360); ctx.lineTo(640, 360); ctx.lineTo(vx + 72, vy + 58); ctx.lineTo(vx - 72, vy + 58); ctx.closePath(); ctx.fill();
+
+    // 左侧墙面（暗红褐铁锈剥落）
+    const lwG = ctx.createLinearGradient(0, 0, vx, 0);
+    lwG.addColorStop(0, "#521814"); lwG.addColorStop(0.55, "#2c0b0b"); lwG.addColorStop(1, "#070102");
+    ctx.fillStyle = lwG;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(vx - 72, vy - 56); ctx.lineTo(vx - 72, vy + 58); ctx.lineTo(0, 360); ctx.closePath(); ctx.fill();
+
+    // 右侧墙面
+    const rwG = ctx.createLinearGradient(640, 0, vx, 0);
+    rwG.addColorStop(0, "#591915"); rwG.addColorStop(0.55, "#2e0c0b"); rwG.addColorStop(1, "#070102");
+    ctx.fillStyle = rwG;
+    ctx.beginPath(); ctx.moveTo(640, 0); ctx.lineTo(vx + 72, vy - 56); ctx.lineTo(vx + 72, vy + 58); ctx.lineTo(640, 360); ctx.closePath(); ctx.fill();
+
+    // 两侧腐蚀剥落墙裙横条与门框阴影（复刻《寂静岭4》压抑公寓走廊结构）
+    ctx.strokeStyle = "rgba(18,5,5,0.75)"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(0, 215); ctx.lineTo(vx - 72, vy + 18); ctx.moveTo(640, 215); ctx.lineTo(vx + 72, vy + 18); ctx.stroke();
+    ctx.strokeStyle = "rgba(92,38,24,0.45)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, 218); ctx.lineTo(vx - 72, vy + 19); ctx.moveTo(640, 218); ctx.lineTo(vx + 72, vy + 19); ctx.stroke();
+    // 废弃工厂/锅炉房生锈铁管与铁栅栏
+    ctx.fillStyle = "#2b1914";
+    ctx.fillRect(0, 16, 150, 9); ctx.fillRect(490, 22, 150, 8);
+    ctx.fillStyle = "rgba(130,68,36,0.35)";
+    ctx.fillRect(0, 17, 150, 2); ctx.fillRect(490, 23, 150, 2);
+    ctx.strokeStyle = "rgba(58,28,22,0.72)"; ctx.lineWidth = 2;
+    for (let gx = 42; gx < 118; gx += 12) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, 110); ctx.stroke(); }
+    for (let gy = 28; gy < 98; gy += 18) { ctx.beginPath(); ctx.moveTo(36, gy); ctx.lineTo(122, gy); ctx.stroke(); }
+    // 右侧黑洞门框
+    ctx.fillStyle = "rgba(10,2,3,0.88)";
+    ctx.beginPath(); ctx.moveTo(455, 62); ctx.lineTo(522, 24); ctx.lineTo(522, 266); ctx.lineTo(455, 224); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#3a120e"; ctx.lineWidth = 3; ctx.stroke();
+
+    // 确定性伪随机斑驳血肉/锈蚀颗粒纹理（模仿腐烂剥落墙皮与血污地面）
+    for (let i = 0; i < 220; i++) {
+      const seed = (i * 2654435761) >>> 0;
+      const side = seed % 3; // 0 left wall, 1 right wall, 2 floor
+      const depth = ((seed >>> 4) % 100) / 100; // 0 near, 1 far
+      const sz = 2 + (1 - depth) * (3 + (seed % 6));
+      let px, py;
+      if (side === 0) {
+        px = depth * (vx - 78);
+        py = (depth * (vy - 50)) + (((seed >>> 12) % 100) / 100) * (360 - depth * 246);
+      } else if (side === 1) {
+        px = 640 - depth * (vx - 78);
+        py = (depth * (vy - 50)) + (((seed >>> 12) % 100) / 100) * (360 - depth * 246);
+      } else {
+        const yNorm = ((seed >>> 12) % 100) / 100;
+        py = vy + 62 + yNorm * (360 - vy - 62);
+        const span = 72 + yNorm * 248;
+        px = vx + ((((seed >>> 20) % 100) / 100) * 2 - 1) * span;
+      }
+      const cIdx = (seed >>> 24) & 3;
+      ctx.fillStyle = cIdx === 0 ? `rgba(118,22,20,${0.32 * (1 - depth * 0.6)})`
+        : cIdx === 1 ? `rgba(62,12,11,${0.48 * (1 - depth * 0.5)})`
+        : cIdx === 2 ? `rgba(150,42,26,${0.25 * (1 - depth * 0.65)})`
+        : `rgba(18,3,4,${0.55 * (1 - depth * 0.4)})`;
+      ctx.fillRect(px, py, sz * 1.4, sz);
+    }
+
+    // 走廊尽头摇曳的暗红诡异光源 + 若隐若现的人形剪影（图3氛围）
+    const glowR = 88 + Math.sin(t * 4.5) * 14;
+    const endG = ctx.createRadialGradient(vx, vy + 4, 4, vx, vy + 4, glowR);
+    endG.addColorStop(0, `rgba(145,22,20,${0.32 * flick})`);
+    endG.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = endG; ctx.beginPath(); ctx.arc(vx, vy + 4, glowR, 0, Math.PI * 2); ctx.fill();
+
+    const silAlpha = Math.max(0.08, (0.34 + Math.sin(t * 2.2) * 0.16) * flick);
+    ctx.save();
+    ctx.globalAlpha = silAlpha;
+    ctx.fillStyle = "#170a09";
+    const sx = vx + Math.sin(t * 1.1) * 3;
+    ctx.beginPath(); ctx.ellipse(sx, vy - 18, 9, 11, 0, 0, Math.PI * 2); ctx.fill(); // 头
+    ctx.beginPath(); ctx.moveTo(sx - 15, vy + 28); ctx.quadraticCurveTo(sx - 12, vy - 6, sx, vy - 7); ctx.quadraticCurveTo(sx + 12, vy - 6, sx + 15, vy + 28); ctx.closePath(); ctx.fill(); // 躯干
+    ctx.fillRect(sx - 9, vy + 26, 6, 30); ctx.fillRect(sx + 3, vy + 26, 6, 30); // 腿
+    ctx.fillStyle = "rgba(255,40,40,0.45)";
+    ctx.fillRect(sx - 4, vy - 19, 2, 2); ctx.fillRect(sx + 2, vy - 19, 2, 2);
+    ctx.restore();
+
+    // 边缘缓缓滑落的暗红血渍滴痕
+    ctx.fillStyle = "rgba(110,10,14,0.76)";
+    for (let d = 0; d < 9; d++) {
+      const dx = 28 + d * 72 + ((d * 19) % 24);
+      const len = 16 + ((t * (10 + (d % 4) * 5) + d * 43) % 72);
+      ctx.fillRect(dx, 0, 3 + (d % 2), len);
+      ctx.beginPath(); ctx.arc(dx + 1.5 + (d % 2) * 0.5, len, 3, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // 旧工业油污、发黄霉斑与刮痕脏污颗粒
+    for (let g = 0; g < 65; g++) {
+      const gs = (g * 1597334677) >>> 0;
+      const gx = gs % 640, gy = (gs >>> 10) % 360;
+      ctx.fillStyle = (g % 3 === 0) ? "rgba(110,82,36,0.12)" : "rgba(18,6,5,0.28)";
+      ctx.fillRect(gx, gy, 2 + (g % 5), 1 + (g % 3));
+    }
+    // 低开销 VHS 胶片横线噪点与轻微频闪
+    ctx.fillStyle = "rgba(0,0,0,0.16)";
+    for (let y = 0; y < 360; y += 3) ctx.fillRect(0, y, 640, 1);
+    const grainY = (t * 140) % 360;
+    ctx.fillStyle = "rgba(210,160,150,0.06)"; ctx.fillRect(0, grainY, 640, 4);
+
+    // 重度血色 B 级片四周暗角
+    const vig = ctx.createRadialGradient(320, 175, 95, 320, 180, 390);
+    vig.addColorStop(0, "rgba(0,0,0,0)");
+    vig.addColorStop(0.65, "rgba(16,2,3,0.42)");
+    vig.addColorStop(1, "rgba(4,0,1,0.88)");
+    ctx.fillStyle = vig; ctx.fillRect(0, 0, 640, 360);
   },
 
   drawPrologueScene(ctx) {
@@ -3364,6 +4386,7 @@ const UI = {
       ctx.fillStyle = "#ffe694"; ctx.fillRect(lp.x - 3, lp.y - 44, 10, 5);
     }
 
+    this.drawSideEvidencesInScene(ctx, "STREET", 0);
     this.drawSoulShards(ctx);
     // 蒸汽
     for (const s of WORLD.steamParticles) {
@@ -3401,6 +4424,171 @@ const UI = {
     ctx.fillStyle = vig; ctx.fillRect(0, 0, 640, 360);
   },
 
+  drawSideEvidencesInScene(ctx, sceneName, subRoomIdx) {
+    if (!DATA.SIDE_EVIDENCES) return;
+    const t = ENGINE.time;
+    for (const se of DATA.SIDE_EVIDENCES) {
+      if (se.scene !== sceneName || se.subRoom !== (subRoomIdx || 0)) continue;
+      const got = WORLD.sideEvidences && WORLD.sideEvidences.has(se.id);
+      const pulse = Math.sin(t * 4.2 + se.x * 0.05) * 2;
+      ctx.save();
+      ctx.fillStyle = got ? "rgba(114,196,132,0.22)" : "rgba(210,36,44,0.30)";
+      ctx.beginPath(); ctx.arc(se.x, se.y, 13 + pulse * 0.6, 0, Math.PI * 2); ctx.fill();
+      // 根据材质画小图标
+      if (se.style === "blood") {
+        ctx.fillStyle = "#8a0e16"; ctx.fillRect(se.x - 6, se.y - 6, 12, 12);
+        ctx.fillStyle = "#ff4757"; ctx.fillRect(se.x - 3, se.y - 3, 6, 6);
+      } else if (se.style === "phone") {
+        ctx.fillStyle = "#18222d"; ctx.fillRect(se.x - 5, se.y - 7, 10, 14);
+        ctx.fillStyle = Math.sin(t * 8) > 0 ? "#7ef2ff" : "#224652"; ctx.fillRect(se.x - 3, se.y - 5, 6, 9);
+      } else if (se.style === "rust") {
+        ctx.fillStyle = "#5c301f"; ctx.fillRect(se.x - 7, se.y - 5, 14, 10);
+        ctx.strokeStyle = "#b87442"; ctx.lineWidth = 1.5; ctx.strokeRect(se.x - 7, se.y - 5, 14, 10);
+      } else {
+        ctx.fillStyle = "#e2cfb2"; ctx.fillRect(se.x - 6, se.y - 7, 12, 14);
+        ctx.fillStyle = "#7a161e"; ctx.fillRect(se.x - 4, se.y - 3, 8, 2); ctx.fillRect(se.x - 4, se.y + 1, 6, 2);
+      }
+      ctx.fillStyle = got ? "#9ee8ad" : "#ffe08a";
+      ctx.font = "bold 9px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(got ? `✓ ${se.name}` : `[E] ${se.name}`, se.x, se.y - 12);
+      ctx.restore();
+    }
+  },
+  drawCultRoomShell(ctx, title, subName, roomIdx) {
+    // 暗黑地窖室内砖石地板与血污墙面
+    ctx.fillStyle = "#140b0c"; ctx.fillRect(0, 0, 640, 360);
+    for (let y = 30; y < 330; y += 26) {
+      for (let x = 24; x < 616; x += 48) {
+        const bx = x + ((y / 26) % 2) * 24;
+        const h = ((x * 17 + y * 23) & 7);
+        ctx.fillStyle = h < 2 ? "#332928" : (h < 5 ? "#292120" : "#211a1a");
+        ctx.fillRect(bx, y, 45, 23);
+        ctx.fillStyle = "rgba(180,150,140,0.06)"; ctx.fillRect(bx, y, 44, 2);
+      }
+    }
+    // 墙体血迹与破旧书架
+    ctx.fillStyle = "#2b0d10"; ctx.fillRect(24, 24, 592, 62);
+    ctx.fillStyle = "#5c1118"; ctx.fillRect(68, 44, 18, 42); ctx.fillRect(240, 52, 24, 34); ctx.fillRect(420, 42, 16, 44);
+    for (let bx of [86, 170, 370]) {
+      ctx.fillStyle = "#36201a"; ctx.fillRect(bx, 34, 56, 48);
+      ctx.fillStyle = "#6e1b22"; ctx.fillRect(bx + 6, 44, 12, 16); ctx.fillStyle = "#8c6d42"; ctx.fillRect(bx + 22, 42, 10, 18);
+      ctx.fillStyle = "#4d1218"; ctx.fillRect(bx + 36, 46, 12, 14);
+    }
+    // 干涸血泊
+    ctx.fillStyle = "rgba(96,10,16,0.58)";
+    ctx.beginPath(); ctx.ellipse(290, 228, 72, 24, 0.1, 0, Math.PI * 2); ctx.fill();
+    // 摇曳烛台
+    for (const [fx, fy] of [[52, 92], [588, 92]]) {
+      const fp = Math.sin(ENGINE.time * 9 + fx) * 2;
+      const g = ctx.createRadialGradient(fx, fy - 4, 2, fx, fy, 74 + fp * 2);
+      g.addColorStop(0, "rgba(255,165,45,0.38)"); g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(fx, fy, 76, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ff6a00"; ctx.fillRect(fx - 4, fy - 12 - fp, 8, 12 + fp);
+      ctx.fillStyle = "#ffd54f"; ctx.fillRect(fx - 2, fy - 8 - fp, 4, 8 + fp);
+    }
+    // 楼梯 / 房间切换门洞
+    if (roomIdx === 0) {
+      ctx.fillStyle = "#12090a"; ctx.fillRect(516, 62, 58, 56);
+      ctx.strokeStyle = "#f5c542"; ctx.lineWidth = 2; ctx.strokeRect(516, 62, 58, 56);
+      ctx.fillStyle = "#ffe588"; ctx.font = "bold 10px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("↑ 切换房间 [E]", 545, 56);
+      ctx.fillStyle = "#d9c4b0"; ctx.fillText("↓ 返回血色雾街", 320, 326);
+    } else {
+      ctx.fillStyle = "#12090a"; ctx.fillRect(66, 232, 58, 48);
+      ctx.strokeStyle = "#4de8e0"; ctx.lineWidth = 2; ctx.strokeRect(66, 232, 58, 48);
+      ctx.fillStyle = "#4de8e0"; ctx.font = "bold 10px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("↓ 返回下层/前厅 [E]", 95, 224);
+    }
+    ctx.fillStyle = "#ffe588"; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText(`${title} · ${subName}`, 36, 20);
+  },
+
+  drawCultObject(ctx, kind, x, y, label) {
+    const t = ENGINE.time;
+    const pulse = Math.sin(t * 4) * 3;
+    ctx.save();
+    if (kind === "soul_a" || kind === "soul_b") {
+      // 半透明漂浮学生鬼魂
+      const gy = y + Math.sin(t * 2.8) * 7;
+      ctx.globalAlpha = 0.72 + Math.sin(t * 3.5) * 0.14;
+      ctx.fillStyle = kind === "soul_a" ? "rgba(180,220,255,0.28)" : "rgba(255,170,210,0.28)";
+      ctx.beginPath(); ctx.arc(x, gy - 4, 24, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = kind === "soul_a" ? "#cfe8ff" : "#ffd6e8";
+      ctx.beginPath(); ctx.arc(x, gy - 8, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.fillRect(x - 10, gy + 2, 20, 22);
+      ctx.fillStyle = "#2b050a"; ctx.fillRect(x - 5, gy - 10, 3, 4); ctx.fillRect(x + 2, gy - 10, 3, 4);
+      ctx.globalAlpha = 1;
+    } else if (kind === "phone") {
+      // 一闪一闪发光的旧手机
+      const on = Math.sin(t * 9) > -0.2;
+      ctx.fillStyle = on ? "rgba(77,232,224,0.34)" : "rgba(77,232,224,0.08)";
+      ctx.beginPath(); ctx.arc(x, y, 24, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#181d26"; ctx.fillRect(x - 9, y - 14, 18, 28);
+      ctx.fillStyle = on ? "#7ef2ff" : "#1c333b"; ctx.fillRect(x - 7, y - 11, 14, 21);
+      ctx.fillStyle = "#ff4d5a"; ctx.fillRect(x + 2, y - 9, 4, 4);
+    } else if (kind === "letter") {
+      // 带血信纸
+      ctx.fillStyle = "#e6d2b5"; ctx.fillRect(x - 14, y - 10, 28, 20);
+      ctx.strokeStyle = "#5c3924"; ctx.lineWidth = 1.5; ctx.strokeRect(x - 14, y - 10, 28, 20);
+      ctx.fillStyle = "#9e111f"; ctx.fillRect(x - 10, y - 4, 12, 4); ctx.fillRect(x + 2, y + 2, 8, 5);
+    } else if (kind === "gramophone") {
+      // 复古留声机
+      ctx.fillStyle = "#4d2f1a"; ctx.fillRect(x - 16, y - 2, 32, 16);
+      ctx.fillStyle = "#141016"; ctx.fillRect(x - 14, y - 6, 28, 4);
+      ctx.fillStyle = "#d4a64a";
+      ctx.beginPath(); ctx.moveTo(x + 4, y - 6); ctx.lineTo(x + 18, y - 24); ctx.lineTo(x - 2, y - 22); ctx.closePath(); ctx.fill();
+    } else if (kind === "corpse") {
+      // 绑在琴凳上的残骸剪影
+      ctx.fillStyle = "#3b2316"; ctx.fillRect(x - 22, y + 4, 44, 12);
+      ctx.fillStyle = "#6e655e"; ctx.fillRect(x - 12, y - 16, 24, 24);
+      ctx.fillStyle = "#bdb19e"; ctx.beginPath(); ctx.arc(x, y - 22, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#d6e0f0"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(x - 16, y - 6); ctx.lineTo(x + 16, y - 10); ctx.moveTo(x - 14, y + 2); ctx.lineTo(x + 14, y - 2); ctx.stroke();
+      ctx.fillStyle = "#8a0e18"; ctx.fillRect(x - 18, y + 10, 36, 8);
+    } else if (kind === "crimson_book") {
+      // 腥红之书
+      ctx.fillStyle = "rgba(180,22,30,0.34)"; ctx.beginPath(); ctx.arc(x, y, 24 + pulse * 0.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#6e0e18"; ctx.fillRect(x - 13, y - 16, 26, 32);
+      ctx.strokeStyle = "#f5c542"; ctx.lineWidth = 2; ctx.strokeRect(x - 13, y - 16, 26, 32);
+      ctx.fillStyle = "#ff5765"; ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+    } else if (kind === "kick_head") {
+      // 血淋淋底鼓里的人头
+      ctx.fillStyle = "#3d0f14"; ctx.beginPath(); ctx.arc(x, y, 22, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#d9cfc2"; ctx.beginPath(); ctx.arc(x, y, 18, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#7a0814"; ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#bdb19e"; ctx.beginPath(); ctx.arc(x, y + 1, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#170204"; ctx.fillRect(x - 4, y - 1, 2, 2); ctx.fillRect(x + 2, y - 1, 2, 2);
+      ctx.strokeStyle = "#8c6d42"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(x - 4, y); ctx.lineTo(x - 14, y - 10); ctx.moveTo(x + 3, y); ctx.lineTo(x + 14, y - 8); ctx.stroke();
+    }
+    ctx.fillStyle = "#ffe588"; ctx.font = "bold 10px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(`[E] ${label}`, x, y - 28);
+    ctx.restore();
+  },
+
+  drawRecordShopScene(ctx) {
+    this.drawCultRoomShell(ctx, "黑胶唱片店", WORLD.subRoom === 0 ? "1F 店堂" : "里间档案室", WORLD.subRoom);
+    if (WORLD.subRoom === 0) {
+      this.drawCultObject(ctx, "gramophone", 210, 185, "留声机");
+      ctx.fillStyle = "#58e68d"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("[E] 店主补给(+30HP/+1Swing)", 360, 165);
+    } else {
+      this.drawCultObject(ctx, "letter", 320, 175, "信徒的手写信");
+    }
+    this.drawHeroSprite(ctx, WORLD.player.x, WORLD.player.y, WORLD.party[0], ENGINE.time, WORLD.player.moving, WORLD.player.dir);
+  },
+
+  drawConvenienceScene(ctx) {
+    this.drawCultRoomShell(ctx, "深夜便利店", WORLD.subRoom === 0 ? "1F 货架" : "里间仓库", WORLD.subRoom);
+    if (WORLD.subRoom === 0) {
+      ctx.fillStyle = "#58e68d"; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("[E] 冰美式补给(全队回满)", 260, 165);
+    } else {
+      this.drawCultObject(ctx, "soul_b", 320, 170, "学生的灵魂b");
+    }
+    this.drawHeroSprite(ctx, WORLD.player.x, WORLD.player.y, WORLD.party[0], ENGINE.time, WORLD.player.moving, WORLD.player.dir);
+  },
+
   drawSafehouseScene(ctx) {
     ctx.fillStyle = "#181a2b"; ctx.fillRect(0, 0, 640, 360);
     ctx.fillStyle = "#262b42"; ctx.fillRect(28, 34, 584, 298);
@@ -3421,7 +4609,15 @@ const UI = {
     ctx.fillText("歇脚沙发(回满)", 180, 132);
     ctx.fillStyle = "#f5c542"; ctx.fillText("碎片祭坛(怠惰)", 460, 124);
     this.drawSoulShards(ctx);
-    ctx.fillStyle = "#ccc"; ctx.fillText("↓ 返回霓虹雾街", 320, 326);
+    if (WORLD.subRoom === 0) {
+      this.drawCultObject(ctx, "corpse", 465, 215, "尸体");
+      ctx.fillStyle = "#ffe588"; ctx.font = "bold 10px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("↑ 2F 阁楼 [E]", 545, 76);
+      ctx.fillStyle = "#ccc"; ctx.fillText("↓ 返回血色雾街", 320, 326);
+    } else {
+      this.drawCultRoomShell(ctx, "废琴房", "2F 阁楼", 1);
+      this.drawCultObject(ctx, "soul_a", 320, 165, "学生的灵魂a");
+    }
     this.drawHeroSprite(ctx, WORLD.player.x, WORLD.player.y, WORLD.party[0], ENGINE.time, WORLD.player.moving, WORLD.player.dir);
   },
 
@@ -3453,11 +4649,19 @@ const UI = {
       ctx.fillStyle = "#58e68d"; ctx.font = "bold 14px sans-serif"; ctx.textAlign = "center";
       ctx.fillText("前哨已攻破！请返回街区前往第三幕讲堂", 320, 160);
     }
-    this.drawSoulShards(ctx);
+    if (WORLD.subRoom === 0) {
+      this.drawSoulShards(ctx);
+      ctx.fillStyle = "#ffe588"; ctx.font = "bold 10px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("↑ 2F 圣殿卧室 [E]", 545, 76);
+    } else {
+      this.drawCultRoomShell(ctx, "博格丹的家", "2F 圣殿卧室", 1);
+      this.drawCultObject(ctx, "crimson_book", 320, 172, "腥红之书");
+    }
     this.drawHeroSprite(ctx, WORLD.player.x, WORLD.player.y, WORLD.party[0], ENGINE.time, WORLD.player.moving, WORLD.player.dir);
   },
 
   drawLectureHallScene(ctx) {
+    if (WORLD.subRoom === 1) { this.drawCultRoomShell(ctx, "地下洗脑讲堂", "地下夹层", 1); this.drawCultObject(ctx, "phone", 320, 172, "一台旧手机"); this.drawHeroSprite(ctx, WORLD.player.x, WORLD.player.y, WORLD.party[0], ENGINE.time, WORLD.player.moving, WORLD.player.dir); return; }
     ctx.fillStyle = "#130b20"; ctx.fillRect(0, 0, 640, 360);
     ctx.fillStyle = "#241638"; ctx.fillRect(24, 24, 592, 118);
     // 标语墙与排行榜
@@ -3484,6 +4688,7 @@ const UI = {
   },
 
   drawStageScene(ctx) {
+    if (WORLD.subRoom === 0) { this.drawCultRoomShell(ctx, "Heyday 爵士酒吧", "吧台大厅", 0); this.drawCultObject(ctx, "kick_head", 195, 185, "底鼓里的人头"); this.drawHeroSprite(ctx, WORLD.player.x, WORLD.player.y, WORLD.party[0], ENGINE.time, WORLD.player.moving, WORLD.player.dir); return; }
     ctx.fillStyle = "#10061c"; ctx.fillRect(0, 0, 640, 360);
     // 吧台酒瓶架
     ctx.fillStyle = "#2d1633"; ctx.fillRect(42, 46, 118, 92);
@@ -3659,6 +4864,10 @@ const UI = {
         ctx.fillStyle = "rgba(245,197,66,0.35)"; ctx.beginPath(); ctx.ellipse(ex, ey + 10, 22, 8, 0, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = "#4a1f47"; ctx.fillRect(ex - 16, ey + 2, 28, 10);
         ctx.fillStyle = "#e8c3a2"; ctx.fillRect(ex - 20, ey + 4, 8, 8);
+        ctx.strokeStyle = "#f5c542"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(ex, ey + 14, 34, 12, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = "#ffe588"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText("《圣经》唯奥独尊", ex, ey - 14 - Math.abs(Math.sin(ENGINE.time * 6)) * 8);
       } else this.drawCultistSprite(ctx, ex, ey, e.isNamed, ENGINE.time * 2, e.statuses.stagger > 0);
       ctx.globalAlpha = 1;
 
@@ -3750,6 +4959,104 @@ const UI = {
       } else if (this.fx.id === "bible") {
         ctx.fillStyle = "#6e1928"; ctx.fillRect(150 + p * 40, 120, 42, 54);
         ctx.strokeStyle = "#f5c542"; ctx.lineWidth = 2; ctx.strokeRect(150 + p * 40, 120, 42, 54);
+      } else if (this.fx.id === "lightspeed") {
+        // 光速逼爆破冲击：全屏炸裂！24道金/青/惨红16分音符光束洪流 + 闪电撕裂 + 瞬白/血红闪帧 + 碎屑爆散
+        const tAnc = this.enemyAnchors[BATTLE.enemies[BATTLE.targetEnemyIdx]?.id] || { x: 465, y: 180 };
+        const pAnc = this.heroAnchors["parker"] || { x: 96, y: 145 };
+        if (p < 0.14 || (p > 0.38 && p < 0.48)) {
+          ctx.fillStyle = p < 0.14 ? `rgba(255,248,220,${0.62 * (1 - p / 0.14)})` : "rgba(255,36,52,0.28)";
+          ctx.fillRect(0, 0, 640, 360);
+        } else {
+          ctx.fillStyle = `rgba(22,6,18,${0.32 * (1 - p)})`; ctx.fillRect(0, 0, 640, 360);
+        }
+        // 高速散射 16分音符光束洪流（带拖尾残影）
+        for (let i = 0; i < 24; i++) {
+          const delay = (i % 10) * 0.045;
+          const prog = Math.min(1, Math.max(0, (p - delay) * 1.9));
+          if (prog <= 0) continue;
+          const spread = ((i % 7) - 3) * 14;
+          const bx = pAnc.x + prog * (tAnc.x - pAnc.x + 28);
+          const by = pAnc.y + prog * (tAnc.y - pAnc.y) + Math.sin(i * 1.7 + p * 24) * 16 + spread * (1 - prog * 0.5);
+          const col = i % 3 === 0 ? "#ffe588" : (i % 3 === 1 ? "#4de8e0" : "#ff4757");
+          ctx.strokeStyle = col; ctx.lineWidth = 4.5 - prog * 1.5;
+          ctx.beginPath(); ctx.moveTo(bx - 52, by); ctx.lineTo(bx + 4, by); ctx.stroke();
+          ctx.fillStyle = "#ffffff"; ctx.fillRect(bx - 14, by - 1, 16, 2);
+          ctx.fillStyle = col; ctx.font = "900 18px sans-serif"; ctx.textAlign = "center";
+          ctx.fillText(i % 2 === 0 ? "♬" : "♪", bx + 8, by + 6);
+        }
+        // 撕裂闪电
+        ctx.strokeStyle = "#fff5b8"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(tAnc.x - 45, tAnc.y - 68); ctx.lineTo(tAnc.x - 10, tAnc.y - 22);
+        ctx.lineTo(tAnc.x + 24, tAnc.y - 40); ctx.lineTo(tAnc.x + 4, tAnc.y + 4);
+        ctx.lineTo(tAnc.x + 36, tAnc.y + 52); ctx.stroke();
+        // 多圈扩散震波环
+        for (let r = 0; r < 3; r++) {
+          const rp = Math.max(0, Math.min(1, p * 1.3 - r * 0.16));
+          if (rp <= 0) continue;
+          ctx.strokeStyle = r === 0 ? `rgba(255,235,140,${1 - rp})` : (r === 1 ? `rgba(77,232,224,${0.85 * (1 - rp)})` : `rgba(255,60,75,${0.75 * (1 - rp)})`);
+          ctx.lineWidth = 6 - r * 1.5;
+          ctx.beginPath(); ctx.arc(tAnc.x, tAnc.y, 14 + rp * 110, 0, Math.PI * 2); ctx.stroke();
+        }
+        // 碎屑粒子炸裂
+        for (let k = 0; k < 20; k++) {
+          const ang = (k / 20) * Math.PI * 2 + p * 0.8;
+          const dist = 10 + p * (48 + (k % 4) * 28);
+          ctx.fillStyle = k % 2 === 0 ? "#ffe588" : (k % 3 === 0 ? "#ff4757" : "#7ef2ff");
+          ctx.fillRect(tAnc.x + Math.cos(ang) * dist, tAnc.y + Math.sin(ang) * dist, 5, 5);
+        }
+        // 醒目大字演出
+        if (p < 0.78) {
+          ctx.fillStyle = "#ffe588"; ctx.font = "900 18px sans-serif"; ctx.textAlign = "center";
+          ctx.fillText("光速逼爆破冲击!!", tAnc.x - 10, tAnc.y - 54 - p * 14);
+        }
+      } else if (this.fx.id === "lick") {
+        ctx.strokeStyle = "#ffe588"; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.arc(440, 180, 26 + p * 44, -1.2, 1.2); ctx.stroke();
+        ctx.fillStyle = "#ffe588"; ctx.font = "900 22px sans-serif"; ctx.fillText("♪", 400 + p * 80, 160);
+      } else if (this.fx.id === "altissimo") {
+        ctx.strokeStyle = "#7ef2ff"; ctx.lineWidth = 6 * (1 - p * 0.5);
+        ctx.beginPath(); ctx.moveTo(140, 160); ctx.lineTo(540, 160 - p * 20); ctx.stroke();
+        ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(140, 160); ctx.lineTo(540, 160 - p * 20); ctx.stroke();
+      } else if (this.fx.id === "guide") {
+        ctx.strokeStyle = `rgba(88,230,141,${1 - p * 0.6})`; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.ellipse(160, 195, 45 + p * 65, 22 + p * 28, 0, 0, Math.PI * 2); ctx.stroke();
+      } else if (this.fx.id === "modulate") {
+        const colors = ["#ff5ea8", "#ffe588", "#58e68d", "#4de8e0", "#b77cff"];
+        for (let i = 0; i < 5; i++) {
+          ctx.fillStyle = colors[i]; ctx.globalAlpha = (1 - p) * 0.55;
+          ctx.fillRect(40 + i * 36, 0, 24, 360);
+        }
+        ctx.globalAlpha = 1;
+      } else if (this.fx.id === "walk") {
+        ctx.strokeStyle = `rgba(77,232,224,${1 - p * 0.5})`; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(160, 225, 24 + p * 80, 0, Math.PI * 2); ctx.stroke();
+      } else if (this.fx.id === "wall") {
+        ctx.fillStyle = `rgba(77,232,224,${(1 - p) * 0.45})`; ctx.fillRect(236, 90, 22, 210);
+        ctx.strokeStyle = "#ffe588"; ctx.lineWidth = 3; ctx.strokeRect(236, 90, 22, 210);
+      } else if (this.fx.id === "rootfive") {
+        ctx.strokeStyle = "#d4a64a"; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(465, 50 + p * 120); ctx.lineTo(465, 190); ctx.stroke();
+        ctx.fillStyle = "#ffe588"; ctx.fillRect(445, 185, 40, 8);
+      } else if (this.fx.id === "noflip") {
+        ctx.strokeStyle = `rgba(245,197,66,${1 - p * 0.5})`; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.arc(140, 190, 105, 0, Math.PI * 2); ctx.stroke();
+      } else if (this.fx.id === "ride") {
+        for (let i = 0; i < 8; i++) {
+          const a = i * (Math.PI / 4) + p * 2;
+          ctx.fillStyle = "#ffe588";
+          ctx.fillRect(460 + Math.cos(a) * (16 + p * 34), 175 + Math.sin(a) * (16 + p * 34), 7, 7);
+        }
+      } else if (this.fx.id === "double") {
+        ctx.strokeStyle = `rgba(255,229,136,${1 - p * 0.4})`; ctx.lineWidth = 3;
+        for (let i = 0; i < 10; i++) {
+          const yy = 70 + i * 24;
+          ctx.beginPath(); ctx.moveTo(30 + p * 120, yy); ctx.lineTo(220 + p * 120, yy); ctx.stroke();
+        }
+      } else if (this.fx.id === "backbeat") {
+        ctx.fillStyle = `rgba(245,197,66,${(1 - p) * 0.3})`; ctx.fillRect(0, 0, 640, 360);
+        ctx.strokeStyle = "#fff3b0"; ctx.lineWidth = 8 * (1 - p * 0.5);
+        ctx.beginPath(); ctx.arc(465, 195, 25 + p * 165, 0, Math.PI * 2); ctx.stroke();
       } else if (this.fx.id === "keys") {
         for (let i = 0; i < 10; i++) {
           ctx.fillStyle = i % 2 === 0 ? "#fff" : "#111";
@@ -3770,13 +5077,16 @@ const UI = {
         // 曲风鄙视链：像素金属铁链抽打 + 满屏横向弹幕
         const targetAnc = (BATTLE.hitHeroId && this.heroAnchors[BATTLE.hitHeroId]) || { x: 140, y: 185 };
         const atkAnc = (BATTLE.activeAttackerId && this.enemyAnchors[BATTLE.activeAttackerId]) || { x: 460, y: 185 };
-        ctx.strokeStyle = "#cfd8e3"; ctx.lineWidth = 6;
-        ctx.setLineDash([10, 6]);
-        ctx.beginPath();
-        ctx.moveTo(atkAnc.x, atkAnc.y);
-        ctx.quadraticCurveTo((atkAnc.x + targetAnc.x) / 2, Math.min(atkAnc.y, targetAnc.y) - 55 + p * 75, targetAnc.x, targetAnc.y);
-        ctx.stroke();
-        ctx.setLineDash([]);
+        const ctrlX = (atkAnc.x + targetAnc.x) / 2;
+        const ctrlY = Math.min(atkAnc.y, targetAnc.y) - 65 + Math.sin(p * Math.PI) * 90;
+        for (let s = 0; s <= 14; s++) {
+          const tt = s / 14;
+          const cx = (1 - tt) * (1 - tt) * atkAnc.x + 2 * (1 - tt) * tt * ctrlX + tt * tt * targetAnc.x;
+          const cy = (1 - tt) * (1 - tt) * atkAnc.y + 2 * (1 - tt) * tt * ctrlY + tt * tt * targetAnc.y;
+          ctx.fillStyle = "#1a1f28"; ctx.fillRect(cx - 7, cy - 5, 14, 10);
+          ctx.fillStyle = s % 2 === 0 ? "#d9e3ee" : "#8fa0b3"; ctx.fillRect(cx - 5, cy - 3, 10, 6);
+          ctx.fillStyle = "#ffffff"; ctx.fillRect(cx - 3, cy - 2, 4, 2);
+        }
         // 弹幕
         const danmaku = ["爵士才是王道", "流行就是垃圾", "爵士才是王道", "流行就是垃圾"];
         for (let d = 0; d < danmaku.length; d++) {
@@ -3813,7 +5123,7 @@ const UI = {
       const tw = Math.min(340, ctx.measureText(b.text).width + 20);
       const anc = b.isEnemy ? (this.enemyAnchors[b.enemyId] || { x: 420, y: 140 }) : (this.heroAnchors[b.heroId] || { x: 120, y: 140 });
       const bx = Math.max(12, Math.min(628 - tw, anc.x - 10));
-      const by = 32;
+      const by = 48;
       ctx.fillStyle = "rgba(18,12,34,0.95)"; ctx.fillRect(bx, by, tw, 28);
       ctx.strokeStyle = "#f5c542"; ctx.lineWidth = 1.5; ctx.strokeRect(bx, by, tw, 28);
       ctx.fillStyle = "#ffe588"; ctx.textAlign = "left";
@@ -3823,10 +5133,214 @@ const UI = {
   },
 
   drawEndingBg(ctx) {
-    ctx.fillStyle = "#08040f"; ctx.fillRect(0, 0, 640, 360);
-    const g = ctx.createRadialGradient(320, 180, 16, 320, 180, 150);
-    g.addColorStop(0, "rgba(183,124,255,0.34)"); g.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, 640, 360);
+    const t = ENGINE.time || 0;
+    const tier = WORLD.endingTier || "worst";
+
+    if (tier === "best") {
+      // 最佳结局：黎明破晓、血雾消散、粉碎圣殿、251 复仇者立于聚光灯下、金青音符星雨升起
+      const sky = ctx.createLinearGradient(0, 0, 0, 360);
+      sky.addColorStop(0, "#1c2a42");
+      sky.addColorStop(0.45, "#6b4f3a");
+      sky.addColorStop(0.75, "#c99850");
+      sky.addColorStop(1, "#2a1b16");
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, 640, 360);
+
+      const mist = ctx.createRadialGradient(320, 150, 20, 320, 150, 290);
+      mist.addColorStop(0, "rgba(255, 232, 162, 0.36)");
+      mist.addColorStop(0.6, "rgba(180, 96, 68, 0.12)");
+      mist.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = mist; ctx.fillRect(0, 0, 640, 360);
+
+      ctx.fillStyle = "#1c1312";
+      ctx.fillRect(0, 250, 640, 110);
+      ctx.fillStyle = "#2b1d1a";
+      ctx.fillRect(68, 122, 34, 130); ctx.fillRect(102, 180, 18, 72);
+      ctx.fillRect(538, 136, 36, 116); ctx.fillRect(512, 198, 22, 54);
+
+      const beam = ctx.createLinearGradient(320, 0, 320, 290);
+      beam.addColorStop(0, "rgba(255, 236, 160, 0.32)");
+      beam.addColorStop(1, "rgba(255, 220, 120, 0.02)");
+      ctx.fillStyle = beam;
+      ctx.beginPath(); ctx.moveTo(255, 0); ctx.lineTo(385, 0); ctx.lineTo(480, 290); ctx.lineTo(160, 290); ctx.closePath(); ctx.fill();
+
+      const hXs = [235, 292, 348, 405];
+      hXs.forEach((hx, i) => {
+        const bob = Math.sin(t * 2.6 + i * 1.1) * 2;
+        ctx.fillStyle = "#120c0c";
+        ctx.fillRect(hx - 8, 220 + bob, 16, 32);
+        ctx.beginPath(); ctx.arc(hx, 212 + bob, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = ["#f5c542", "#7ef2ff", "#52e6a8", "#ff9ec4"][i];
+        ctx.fillRect(hx - 10, 224 + bob, 20, 2);
+      });
+
+      const notes = ["♪", "♫", "♬", "♩"];
+      ctx.textAlign = "center";
+      for (let i = 0; i < 24; i++) {
+        const x = ((i * 73 + Math.sin(t * 0.9 + i) * 22) % 640 + 640) % 640;
+        const y = ((360 - ((t * (26 + (i % 5) * 6) + i * 41) % 390)) + 390) % 390 - 15;
+        ctx.fillStyle = i % 2 === 0 ? "rgba(255, 226, 126, 0.85)" : "rgba(126, 242, 255, 0.78)";
+        ctx.font = `${12 + (i % 3) * 4}px sans-serif`;
+        ctx.fillText(notes[i % notes.length], x, y);
+      }
+      for (let i = 0; i < 16; i++) {
+        const x = ((i * 91 + t * 18) % 660) - 10;
+        const y = ((i * 53 + t * 11) % 360);
+        ctx.fillStyle = "rgba(235, 220, 198, 0.35)";
+        ctx.fillRect(x, y, 5, 3);
+      }
+    } else if (tier === "medium") {
+      // 中等结局：昏黄雨夜街头、半明半灭灯管、倾覆王座、阴影里闪烁的红眼与未读红点
+      const bg = ctx.createLinearGradient(0, 0, 0, 360);
+      bg.addColorStop(0, "#100c0b"); bg.addColorStop(0.65, "#261a12"); bg.addColorStop(1, "#0d0807");
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, 640, 360);
+
+      const flick = Math.sin(t * 15) > 0.85 ? 0.16 : 0.72;
+      ctx.fillStyle = `rgba(230, 180, 92, ${flick})`;
+      ctx.fillRect(190, 34, 260, 6);
+      const glow = ctx.createRadialGradient(320, 38, 12, 320, 110, 220);
+      glow.addColorStop(0, `rgba(230, 170, 76, ${flick * 0.32})`);
+      glow.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = glow; ctx.fillRect(0, 0, 640, 360);
+
+      ctx.save();
+      ctx.translate(160, 262); ctx.rotate(-0.48);
+      ctx.fillStyle = "#170e0c"; ctx.fillRect(-34, -46, 68, 72);
+      ctx.strokeStyle = "#5c3b28"; ctx.lineWidth = 2; ctx.strokeRect(-34, -46, 68, 72);
+      ctx.restore();
+
+      const pulse = 0.55 + 0.45 * Math.sin(t * 4.2);
+      ctx.fillStyle = `rgba(255, 36, 48, ${pulse})`;
+      ctx.beginPath(); ctx.arc(518, 146, 4, 0, Math.PI * 2); ctx.arc(536, 146, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = `rgba(255, 42, 42, ${0.4 + 0.6 * Math.sin(t * 6)})`;
+      ctx.beginPath(); ctx.arc(550, 126, 5.5, 0, Math.PI * 2); ctx.fill();
+
+      ctx.strokeStyle = "rgba(210, 198, 178, 0.25)"; ctx.lineWidth = 1;
+      for (let i = 0; i < 42; i++) {
+        const rx = ((i * 37 + t * 140) % 680) - 20;
+        const ry = ((i * 59 + t * 300) % 390) - 20;
+        ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 8, ry + 18); ctx.stroke();
+      }
+      ctx.fillStyle = "#110a08"; ctx.fillRect(0, 278, 640, 82);
+    } else if (tier === "low_mid") {
+      // 中下等结局：阴冷灰暗雾锁废琴房、倾斜聚光灯、契约纸乱飞、远处背对窃窃私语人群、轻微 VHS 噪点
+      ctx.fillStyle = "#161314"; ctx.fillRect(0, 0, 640, 360);
+      const mist = ctx.createLinearGradient(0, 0, 0, 360);
+      mist.addColorStop(0, "rgba(74, 68, 70, 0.35)"); mist.addColorStop(1, "rgba(28, 10, 12, 0.58)");
+      ctx.fillStyle = mist; ctx.fillRect(0, 0, 640, 360);
+
+      ctx.fillStyle = "rgba(205, 198, 194, 0.12)";
+      ctx.beginPath(); ctx.moveTo(150, 0); ctx.lineTo(240, 0); ctx.lineTo(440, 360); ctx.lineTo(210, 360); ctx.closePath(); ctx.fill();
+
+      ctx.fillStyle = "#0e0a0b";
+      for (let i = 0; i < 9; i++) {
+        const cx = 60 + i * 64 + Math.sin(t + i) * 2;
+        ctx.beginPath(); ctx.arc(cx, 232, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.fillRect(cx - 14, 243, 28, 70);
+      }
+
+      for (let i = 0; i < 20; i++) {
+        const px = ((i * 61 + t * (28 + (i % 4) * 9)) % 680) - 20;
+        const py = 120 + Math.sin(t * 2.1 + i) * 85 + (i % 3) * 25;
+        ctx.save(); ctx.translate(px, py); ctx.rotate(t * 1.4 + i);
+        ctx.fillStyle = "rgba(220, 208, 190, 0.42)";
+        ctx.fillRect(-7, -5, 14, 10);
+        ctx.restore();
+      }
+
+      ctx.fillStyle = "rgba(180, 42, 48, 0.10)";
+      const vy = (t * 90) % 360;
+      ctx.fillRect(0, vy, 640, 12);
+    } else if (tier === "bad") {
+      // 差结局：暗红血锈走廊回廊、发光的沾血二维码、漂浮暗红「异端」「退钱狗」残影
+      const bg = ctx.createLinearGradient(0, 0, 0, 360);
+      bg.addColorStop(0, "#120304"); bg.addColorStop(0.5, "#2b070a"); bg.addColorStop(1, "#0b0102");
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, 640, 360);
+
+      ctx.strokeStyle = "rgba(110, 22, 26, 0.55)"; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, 0); ctx.lineTo(240, 130); ctx.moveTo(640, 0); ctx.lineTo(400, 130);
+      ctx.moveTo(0, 360); ctx.lineTo(240, 240); ctx.moveTo(640, 360); ctx.lineTo(400, 240);
+      ctx.stroke();
+
+      const qx = 286, qy = 148, qs = 68;
+      ctx.fillStyle = "rgba(255, 228, 210, 0.85)";
+      ctx.fillRect(qx, qy, qs, qs);
+      ctx.fillStyle = "#1d0608";
+      for (let r = 0; r < 7; r++) {
+        for (let c = 0; c < 7; c++) {
+          if ((r + c * 3 + r * c) % 2 === 0 || (r < 2 && c < 2) || (r < 2 && c > 4) || (r > 4 && c < 2)) {
+            ctx.fillRect(qx + 6 + c * 8, qy + 6 + r * 8, 6, 6);
+          }
+        }
+      }
+      ctx.fillStyle = "rgba(170, 18, 24, 0.55)";
+      ctx.beginPath(); ctx.arc(qx + 52, qy + 18, 12, 0, Math.PI * 2); ctx.fill();
+
+      const tags = ["异端", "退钱狗", "疯子砸场", "已欠费", "异端", "殉道圣人"];
+      ctx.font = "900 18px sans-serif"; ctx.textAlign = "center";
+      tags.forEach((txt, i) => {
+        const tx = ((i * 112 + Math.sin(t * 0.8 + i * 2) * 32) % 580) + 30;
+        const ty = 70 + ((i * 47 + Math.cos(t * 1.1 + i) * 24) % 230);
+        ctx.fillStyle = `rgba(196, 26, 36, ${0.22 + 0.16 * Math.sin(t * 2 + i)})`;
+        ctx.fillText(txt, tx, ty);
+      });
+
+      ctx.fillStyle = "rgba(120, 12, 18, 0.72)";
+      for (let i = 0; i < 16; i++) {
+        const dx = i * 42 + 12;
+        const dh = 18 + (Math.sin(i * 4.1) * 14 + 14) + Math.sin(t * 1.4 + i) * 5;
+        ctx.fillRect(dx, 0, 5, dh);
+      }
+    } else {
+      // 最坏结局：升级版旋转吞噬深渊血色黑洞 + 扭曲五线谱 + 碎裂乐器 + 闪烁「+1 节欠费」
+      const jx = (Math.sin(t * 37) > 0.88 ? Math.sin(t * 89) * 3 : 0);
+      const jy = (Math.cos(t * 43) > 0.88 ? Math.cos(t * 71) * 2 : 0);
+      ctx.save();
+      ctx.translate(jx, jy);
+      ctx.fillStyle = "#080102"; ctx.fillRect(-6, -6, 652, 372);
+
+      const g = ctx.createRadialGradient(320, 180, 18, 320, 180, 260);
+      g.addColorStop(0, "#000000");
+      g.addColorStop(0.28, "rgba(130, 10, 22, 0.78)");
+      g.addColorStop(0.62, "rgba(58, 4, 10, 0.42)");
+      g.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 640, 360);
+
+      ctx.save();
+      ctx.translate(320, 180);
+      ctx.rotate(t * 0.45);
+      for (let ring = 0; ring < 5; ring++) {
+        ctx.strokeStyle = ring % 2 === 0 ? "rgba(210, 32, 46, 0.45)" : "rgba(160, 110, 90, 0.25)";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        for (let a = 0; a <= Math.PI * 2 + 0.1; a += 0.18) {
+          const r = 64 + ring * 30 + Math.sin(a * 5 + t * 2.2 + ring) * 9;
+          const x = Math.cos(a) * r, y = Math.sin(a) * r * 0.74;
+          if (a === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      for (let i = 0; i < 14; i++) {
+        const ang = i * (Math.PI * 2 / 14) + t * 0.8;
+        const rad = 58 + ((160 - (t * 28 + i * 24) % 160));
+        ctx.fillStyle = "rgba(245, 195, 150, 0.55)";
+        ctx.font = "900 15px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(i % 2 === 0 ? "♪" : "♭", Math.cos(ang) * rad, Math.sin(ang) * rad * 0.74);
+      }
+      ctx.restore();
+
+      const blink = Math.sin(t * 5.2) > -0.1;
+      if (blink) {
+        ctx.fillStyle = "#ff2434";
+        ctx.beginPath(); ctx.arc(92, 62, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(542, 294, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.font = "900 14px sans-serif"; ctx.textAlign = "left";
+        ctx.fillText("+1 节欠费", 104, 67);
+        ctx.textAlign = "right";
+        ctx.fillText("+1 节欠费", 530, 299);
+      }
+      ctx.restore();
+    }
   },
 
   // 专属 4 主角像素精灵（各具乐器 + 行走腿动画 + 呼吸）
@@ -3957,5 +5471,22 @@ window.addEventListener("load", () => {
 });
 })();
 </script>
+
+<div id="reader-backdrop">
+  <div id="reader-card" class="style-parchment">
+    <div id="reader-header">
+      <div>
+        <h3 id="reader-title">档案标题</h3>
+        <span id="reader-badge">已收录至证据包</span>
+      </div>
+      <button id="btn-reader-x" aria-label="关闭" style="background:#3a1419;color:#fff;border:1px solid #ff8a96;border-radius:6px;padding:6px 12px;font-size:15px;font-weight:800;cursor:pointer;">✕</button>
+    </div>
+    <div id="reader-body"></div>
+    <div id="reader-footer">
+      <button id="btn-reader-close">关闭并继续探索</button>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
